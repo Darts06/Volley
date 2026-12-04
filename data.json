@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-04T23:07+01:00",
- "updated": "2026-12-04T23:04+01:00",
+ "checked": "2026-12-04T23:09+01:00",
+ "updated": "2026-12-04T23:09+01:00",
  "errors": [],
  "teams": [
   {
@@ -1859,9 +1859,11 @@
   }
  ],
  "repo": "Darts06/Volley",
- "darts": [
+ "perso": [
   {
-   "file": "2027-01-30-open-de-drap.json",
+   "file": "2027-01-30-darts-open-de-drap.json",
+   "dir": "steph",
+   "type": "darts",
    "nom": "Open de Drap",
    "lieu": "39 Av. Jean Moulin, 06340 Drap",
    "debut": "2027-01-30",
@@ -1871,5 +1873,5 @@
    "infos": "Open de comité"
   }
  ],
- "darts_errors": []
+ "perso_errors": []
 }
