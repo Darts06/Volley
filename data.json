@@ -33,7 +33,7 @@
    "id": "reg",
    "nom": "Régionale",
    "titre": "Championnat régional M15 féminin · poule A (ligue PACA)",
-   "couleur": "#0b3a8c",
+   "couleur": "#1d4ed8",
    "groups": [
     {
      "label": "Poule A",
@@ -299,7 +299,7 @@
    "id": "dep",
    "nom": "Départementale",
    "titre": "M15 féminines · poule A (comité 06)",
-   "couleur": "#2f7d6d",
+   "couleur": "#c026d3",
    "groups": [
     {
      "label": "Poule A",
@@ -732,7 +732,7 @@
    "id": "chal",
    "nom": "Challenge de France",
    "titre": "Challenge de France M15 féminin",
-   "couleur": "#c76a00",
+   "couleur": "#ea580c",
    "groups": [
     {
      "label": "Tour 3 · poule NFS",
@@ -900,7 +900,7 @@
    "id": "cdf",
    "nom": "Coupe de France",
    "titre": "Coupe de France M15 féminin",
-   "couleur": "#b4232c",
+   "couleur": "#047857",
    "groups": [
     {
      "label": "Tour 2 · poule MGF",
@@ -1068,7 +1068,7 @@
    "id": "qual",
    "nom": "Qualif. régionale",
    "titre": "Tournoi de qualification au championnat régional M15 F (comité 06)",
-   "couleur": "#6b5aa6",
+   "couleur": "#64748b",
    "groups": [
     {
      "label": "Plateau",
@@ -1204,7 +1204,7 @@
    "id": "loi",
    "nom": "Élite/Accession",
    "titre": "Championnat loisirs Élite/Accession · poule A (comité 06)",
-   "couleur": "#475569",
+   "couleur": "#0f172a",
    "groups": [
     {
      "label": "Poule A",
