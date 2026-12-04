@@ -159,6 +159,6 @@ async function load(manual){
 document.getElementById("refresh").addEventListener("click",()=>load(true));
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&DATA){load(false)}});
 setInterval(status,60000);
-document.getElementById("foot").innerHTML=`Données lues automatiquement sur le site de gestion sportive de la FFVB, environ toutes les heures entre 7h et 23h. Les scores et horaires peuvent changer : la page FFVB fait foi. « F » = forfait ou pénalité. Coupe et Challenge de France se jouent en plateaux de 3 équipes, en 2 sets gagnants.<br><span class="copy">Version ${VERSION} · © 2026 - Steph D</span>`;
+document.getElementById("foot").innerHTML=`Données lues automatiquement sur le site de gestion sportive de la FFVB, environ toutes les heures entre 6h et 23h. Les scores et horaires peuvent changer : la page FFVB fait foi. « F » = forfait ou pénalité. Coupe et Challenge de France se jouent en plateaux de 3 équipes, en 2 sets gagnants.<br><span class="copy">Version ${VERSION} · © 2026 - Steph D</span>`;
 load(false);
 }
