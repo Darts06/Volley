@@ -1,6 +1,6 @@
 # Volley en famille
 
-Onglet **Darts** : opens et tournois saisis à la main (dossier `darts/`, voir `darts/LISEZMOI.md`).
+Onglet **Steph** : tournois de darts, semaines d'astreinte et autres événements saisis à la main (dossier `steph/`, voir `steph/LISEZMOI.md`).
 
 Calendriers, résultats et classements de nos équipes, lus automatiquement sur le site de gestion sportive de la FFVB.
 

@@ -1,5 +1,5 @@
 {
-const VERSION="1.5";
+const VERSION="1.6";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -102,7 +102,7 @@ function viewAgenda(){
   const all=TEAMS.flatMap(t=>teamMatches(t)).filter(m=>!m.exempt);
   const up=upcoming(all).sort((a,b)=>a.dt-b.dt||a.h.localeCompare(b.h));
   const last=all.filter(m=>m.played).sort((a,b)=>b.dt-a.dt||b.h.localeCompare(a.h)).slice(0,10);
-  const items=[...up.map(m=>({dt:m.dt,h:m.h,html:rowMatch(m,true)})),...dartsEvents().filter(e=>e.dtEnd>=today).map(dartsAgendaRow)].sort((a,b)=>a.dt-b.dt||a.h.localeCompare(b.h));
+  const items=[...up.map(m=>({dt:m.dt,h:m.h,html:rowMatch(m,true)})),...persoEvents().filter(e=>e.dtEnd>=today).map(persoAgendaRow)].sort((a,b)=>a.dt-b.dt||a.h.localeCompare(b.h));
   const champs=TEAMS.flatMap(t=>t.comps.filter(k=>COMPS[k]&&COMPS[k].groups.length&&COMPS[k].groups[0].lab==="Journée").map(k=>summary(t,k,true)));
   return `<div class="board">${board(up[0])}<div class="sumc">${champs.join("")}</div></div>
   <div class="grid">
@@ -111,11 +111,12 @@ function viewAgenda(){
   </div>`;
 }
 
-/* ---------- Darts ---------- */
-const DARTS_COLOR="#b91c1c";
+/* ---------- Agenda perso (onglet Steph) ---------- */
+const TYPES={darts:{nom:"Darts",color:"#b91c1c"},astreinte:{nom:"Astreinte",color:"#0e7490"},autre:{nom:"Autre",color:"#475569"}};
+const typeOf=e=>TYPES[e.type]?e.type:"darts";
 let gestion=false;try{gestion=localStorage.getItem("volley-gestion")==="1"}catch(e){}
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-function dartsEvents(){return (DATA.darts||[]).map(e=>({...e,dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)}))}
+function persoEvents(){return (DATA.perso||DATA.darts||[]).map(e=>({...e,type:typeOf(e),dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)})).sort((a,b)=>a.dt-b.dt||(a.heure_debut||"").localeCompare(b.heure_debut||""))}
 function dRange(e){
   const a=e.dt,b=e.dtEnd;
   if(+a===+b) return fmtD(a);
@@ -128,78 +129,83 @@ function hRange(e){
   if(e.heure_fin) return `jusqu'à ${hh(e.heure_fin)}`;
   return "";
 }
-const dtag=`<span class="ct" style="background:${DARTS_COLOR}">Darts</span>`;
+const ptag=e=>`<span class="ct" style="background:${TYPES[e.type].color}">${TYPES[e.type].nom}</span>`;
 const repo=()=>DATA.repo||"Darts06/Volley";
-function rowDarts(e,manage){
-  const days=Math.round((e.dtEnd-e.dt)/864e5)+1;
-  const h=hRange(e);
-  const links=manage?`<div class="dlinks"><a href="https://github.com/${esc(repo())}/edit/main/darts/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Modifier</a><a href="https://github.com/${esc(repo())}/delete/main/darts/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Supprimer</a></div>`:"";
+const details=e=>[e.lieu,e.infos].filter(Boolean).map(esc).join(" · ");
+function rowPerso(e,manage){
+  const days=Math.round((e.dtEnd-e.dt)/864e5)+1, h=hRange(e), dir=e.dir||"steph";
+  const links=manage?`<div class="dlinks"><a href="https://github.com/${esc(repo())}/edit/main/${esc(dir)}/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Modifier</a><a href="https://github.com/${esc(repo())}/delete/main/${esc(dir)}/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Supprimer</a></div>`:"";
   return `<div class="m">
     <div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${days>1?` · ${days} jours`:""}</small></div>
-    <div class="opp">${dtag}${esc(e.nom)}<small>${esc(dRange(e))}${h?" · "+esc(h):""}</small><small>${e.lieu?esc(e.lieu):""}${e.infos?(e.lieu?" · ":"")+esc(e.infos):""}</small>${links}</div><div></div></div>`;
+    <div class="opp">${ptag(e)}${esc(e.nom)}<small>${esc(dRange(e))}${h?" · "+esc(h):""}</small>${details(e)?`<small>${details(e)}</small>`:""}${links}</div><div></div></div>`;
 }
-function dartsAgendaRow(e){
+function persoAgendaRow(e){
   const h=hRange(e);
-  return {dt:e.dt,h:e.heure_debut||"",html:`<div class="m"><div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${h?" "+esc(h):""}</small></div><div class="opp">${dtag}${esc(e.nom)}<small>${e.lieu?esc(e.lieu)+" · ":""}${esc(dRange(e))}</small><small>Darts</small></div><div></div></div>`};
+  return {dt:e.dt,h:e.heure_debut||"",html:`<div class="m"><div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${h?" "+esc(h):""}</small></div><div class="opp">${ptag(e)}${esc(e.nom)}<small>${e.lieu?esc(e.lieu)+" · ":""}${esc(dRange(e))}</small><small>Steph</small></div><div></div></div>`};
 }
-function viewDarts(){
-  const ev=dartsEvents();
+let pfilt="";
+function viewPerso(){
+  const all=persoEvents();
+  const present=Object.keys(TYPES).filter(k=>all.some(e=>e.type===k));
+  const ev=present.includes(pfilt)?all.filter(e=>e.type===pfilt):all;
   const up=ev.filter(e=>e.dtEnd>=today), past=ev.filter(e=>e.dtEnd<today).reverse();
-  const next=up[0];
-  const now=next&&next.dt<=today;
-  const brd=next?`<div class="lab">${now?"En cours":"Prochain tournoi"}</div>
+  const next=up[0], now=next&&next.dt<=today;
+  const where=next?[next.lieu,hRange(next),next.infos].filter(Boolean).map(esc).join(" · "):"";
+  const brd=next?`<div class="lab">${now?"En cours":"Prochain événement"} · ${TYPES[next.type].nom}</div>
     <div class="when">${esc(next.nom)}</div>
     <div class="t me">${esc(dRange(next))}</div>
-    <div class="where">${next.lieu?esc(next.lieu):""}${hRange(next)?(next.lieu?" · ":"")+esc(hRange(next)):""}${next.infos?" · "+esc(next.infos):""}</div>`
-    :`<div class="lab">Darts</div><div class="when">Aucun tournoi prévu</div><div class="where">${gestion?"Ajoutez un open ou un tournoi avec le bouton ci-dessous.":"Les prochains opens et tournois apparaîtront ici."}</div>`;
-  const errs=gestion&&DATA.darts_errors&&DATA.darts_errors.length?`<div class="warn">Fiches ignorées car incomplètes : ${esc(DATA.darts_errors.join(" ; "))}</div>`:"";
-  const form=gestion?`<section class="panel full" id="dform-panel"><h2>Ajouter un tournoi</h2>
+    ${where?`<div class="where">${where}</div>`:""}`
+    :`<div class="lab">Steph</div><div class="when">Rien de prévu</div><div class="where">${gestion?"Ajoutez un tournoi, une astreinte ou un autre événement avec le formulaire ci-dessous.":"Les prochains tournois et astreintes apparaîtront ici."}</div>`;
+  const errs=gestion&&(DATA.perso_errors||[]).length?`<div class="warn">Fiches ignorées car incomplètes : ${esc(DATA.perso_errors.join(" ; "))}</div>`:"";
+  const chips=present.length>1?`<div class="chips" id="pchips">${[["","Tout"],...present.map(k=>[k,TYPES[k].nom])].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===(present.includes(pfilt)?pfilt:"")}">${esc(n)}</button>`).join("")}</div>`:"";
+  const form=gestion?`<section class="panel full" id="dform-panel"><h2>Ajouter un événement</h2>
     <form id="dform" class="dform" novalidate>
-      <label class="w2">Nom de l'événement<input name="nom" required maxlength="120" placeholder="Open de Cannes" autocomplete="off"></label>
-      <label class="w2">Lieu<input name="lieu" required maxlength="160" placeholder="Salle, ville" autocomplete="off"></label>
+      <label class="w2">Type<select name="type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.nom}</option>`).join("")}</select></label>
+      <label class="w2">Nom<input name="nom" maxlength="120" placeholder="Open de Cannes, Astreinte…" autocomplete="off"></label>
+      <label class="w2">Lieu <em id="lieuhint">(obligatoire pour un tournoi)</em><input name="lieu" maxlength="160" placeholder="Salle, adresse, ville" autocomplete="off"></label>
       <label>Date de début<input type="date" name="debut" required></label>
       <label>Date de fin <em>(si plusieurs jours)</em><input type="date" name="fin"></label>
       <label>Heure de début <em>(facultatif)</em><input type="time" name="heure_debut"></label>
       <label>Heure de fin <em>(facultatif)</em><input type="time" name="heure_fin"></label>
-      <label class="w2">Infos <em>(facultatif : format, inscription, lien…)</em><input name="infos" maxlength="200" autocomplete="off"></label>
+      <label class="w2">Infos <em>(facultatif)</em><input name="infos" maxlength="200" autocomplete="off"></label>
       <p class="ferr w2" id="ferr" role="alert"></p>
       <div class="w2"><button class="btn primary" type="submit">Préparer la fiche</button></div>
     </form>
     <div id="dres" class="dres" hidden></div>
   </section>`:"";
-  return `${errs}<div class="board">${brd}</div>
-  <div class="grid">
-    <section class="panel"><h2>À venir</h2>${up.length?up.map(e=>rowDarts(e,gestion)).join(""):`<p class="empty">Aucun tournoi à venir.</p>`}</section>
-    <section class="panel"><h2>Passés</h2>${past.length?past.map(e=>rowDarts(e,gestion)).join(""):`<p class="empty">Rien pour l'instant.</p>`}</section>
+  return `${errs}<div class="board">${brd}</div>${chips}
+  <div class="grid" style="margin-top:18px">
+    <section class="panel"><h2>À venir</h2>${up.length?up.map(e=>rowPerso(e,gestion)).join(""):`<p class="empty">Rien à venir.</p>`}</section>
+    <section class="panel"><h2>Passés</h2>${past.length?past.map(e=>rowPerso(e,gestion)).join(""):`<p class="empty">Rien pour l'instant.</p>`}</section>
     ${form}
   </div>
-  <p class="gtoggle"><button type="button" class="linkbtn" id="gtoggle">${gestion?"Quitter le mode gestion":"Gérer mes tournois"}</button></p>`;
+  <p class="gtoggle"><button type="button" class="linkbtn" id="gtoggle">${gestion?"Quitter le mode gestion":"Gérer mon agenda"}</button></p>`;
 }
-const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"tournoi";
-function onDartsSubmit(f){
+const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"evenement";
+function onPersoSubmit(f){
   const v=k=>(f.elements[k].value||"").trim();
-  const e={nom:v("nom"),lieu:v("lieu"),debut:v("debut"),fin:v("fin")||v("debut"),heure_debut:v("heure_debut"),heure_fin:v("heure_fin"),infos:v("infos")};
-  const err=document.getElementById("ferr");
-  const probs=[];
-  if(!e.nom)probs.push("le nom");if(!e.lieu)probs.push("le lieu");if(!e.debut)probs.push("la date de début");
+  const type=v("type")||"darts";
+  const e={type,nom:v("nom")||(type==="astreinte"?"Astreinte":""),lieu:v("lieu"),debut:v("debut"),fin:v("fin")||v("debut"),heure_debut:v("heure_debut"),heure_fin:v("heure_fin"),infos:v("infos")};
+  const err=document.getElementById("ferr"), probs=[];
+  if(!e.nom)probs.push("le nom");if(type==="darts"&&!e.lieu)probs.push("le lieu");if(!e.debut)probs.push("la date de début");
   if(probs.length){err.textContent="Il manque "+probs.join(", ")+".";return}
   if(e.fin<e.debut){err.textContent="La date de fin est avant la date de début.";return}
   if(e.fin===e.debut&&e.heure_debut&&e.heure_fin&&e.heure_fin<=e.heure_debut){err.textContent="L'heure de fin est avant l'heure de début.";return}
   err.textContent="";
-  const out={nom:e.nom,lieu:e.lieu,debut:e.debut,fin:e.fin};
+  const out={type:e.type,nom:e.nom};if(e.lieu)out.lieu=e.lieu;out.debut=e.debut;out.fin=e.fin;
   if(e.heure_debut)out.heure_debut=e.heure_debut;if(e.heure_fin)out.heure_fin=e.heure_fin;if(e.infos)out.infos=e.infos;
   const json=JSON.stringify(out,null,2)+"\n";
-  const file=`darts/${e.debut}-${slug(e.nom)}.json`;
-  const url=`https://github.com/${repo()}/new/main?filename=${encodeURIComponent(file)}&value=${encodeURIComponent(json)}&message=${encodeURIComponent("Darts : "+e.nom)}`;
+  const file=`steph/${e.debut}-${type}-${slug(e.nom)}.json`;
+  const url=`https://github.com/${repo()}/new/main?filename=${encodeURIComponent(file)}&value=${encodeURIComponent(json)}&message=${encodeURIComponent(TYPES[type].nom+" : "+e.nom)}`;
   const res=document.getElementById("dres");res.hidden=false;
-  res.innerHTML=`<p><b>Fiche prête.</b> Touchez le bouton ci-dessous : GitHub s'ouvre avec la fiche déjà remplie. Cliquez sur <b>Commit changes</b> (deux fois si GitHub le redemande). Le tournoi apparaît ici une à deux minutes plus tard ; touchez alors Actualiser.</p>
+  res.innerHTML=`<p><b>Fiche prête.</b> Touchez le bouton ci-dessous : GitHub s'ouvre avec la fiche déjà remplie. Cliquez sur <b>Commit changes</b> (deux fois si GitHub le redemande). L'événement apparaît ici une à deux minutes plus tard ; touchez alors Actualiser.</p>
     <p><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Enregistrer sur GitHub</a></p>
     <details><summary>Si la fiche arrive vide sur GitHub</summary><p>Nom du fichier : <code>${esc(file)}</code></p><pre id="djson">${esc(json)}</pre><button type="button" class="btn" id="dcopy">Copier la fiche</button></details>`;
   res.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 const tabs=document.getElementById("tabs"), app=document.getElementById("app"), maj=document.getElementById("maj");
-function views(){return [{id:"agenda",label:"Agenda",sub:"Toutes les équipes"},...TEAMS.map(t=>({id:t.id,label:t.court,sub:t.categorie})),{id:"darts",label:"Darts",sub:"Opens et tournois"}]}
+function views(){return [{id:"agenda",label:"Agenda",sub:"Toutes les équipes"},...TEAMS.map(t=>({id:t.id,label:t.court,sub:t.categorie})),{id:"steph",label:"Steph",sub:"Tournois et astreintes"}]}
 function ago(iso){
   const d=new Date(iso);if(isNaN(d))return "";
   const min=Math.round((Date.now()-d)/60000);
@@ -214,19 +220,20 @@ function status(){
 function render(){
   if(!DATA)return;
   today=new Date();today.setHours(0,0,0,0);
-  const V=views();const id=(location.hash||"").slice(1);const v=V.find(x=>x.id===id)||V[0];
+  const V=views();let id=(location.hash||"").slice(1);if(id==="darts")id="steph";const v=V.find(x=>x.id===id)||V[0];
   tabs.innerHTML=V.map(x=>`<button role="tab" type="button" id="tab-${esc(x.id)}" aria-selected="${x===v}" data-id="${esc(x.id)}">${esc(x.label)}<small>${esc(x.sub)}</small></button>`).join("");
   const warn=DATA.errors&&DATA.errors.length?`<div class="warn">Certaines pages FFVB n'ont pas pu être relues lors de la dernière vérification : les données affichées pour ${esc(DATA.errors.map(e=>e.split(" : ")[0]).join(", "))} sont peut-être anciennes.</div>`:"";
-  app.innerHTML=(v.id==="darts"?viewDarts():warn+(v.id==="agenda"?viewAgenda():viewTeam(TEAMS.find(t=>t.id===v.id))));
+  app.innerHTML=(v.id==="steph"?viewPerso():warn+(v.id==="agenda"?viewAgenda():viewTeam(TEAMS.find(t=>t.id===v.id))));
   status();
 }
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(location.hash==="#"+b.dataset.id)render();else location.hash=b.dataset.id;});
 app.addEventListener("click",e=>{const b=e.target.closest("#chips button");if(!b)return;filt[(location.hash||"#agenda").slice(1)]=b.dataset.k;render();});
 app.addEventListener("click",e=>{
   if(e.target.id==="gtoggle"){gestion=!gestion;try{localStorage.setItem("volley-gestion",gestion?"1":"0")}catch(_){}render();if(gestion)document.getElementById("dform-panel")?.scrollIntoView({behavior:"smooth"});return}
+  const pc=e.target.closest("#pchips button");if(pc){pfilt=pc.dataset.k;render();return}
   if(e.target.id==="dcopy"){const t=document.getElementById("djson").textContent;navigator.clipboard?.writeText(t).then(()=>say("Fiche copiée."),()=>say("Copie impossible : sélectionnez le texte à la main."));}
 });
-app.addEventListener("submit",e=>{if(e.target.id==="dform"){e.preventDefault();onDartsSubmit(e.target)}});
+app.addEventListener("submit",e=>{if(e.target.id==="dform"){e.preventDefault();onPersoSubmit(e.target)}});
 addEventListener("hashchange",render);
 
 const toast=document.getElementById("toast");let tt;
