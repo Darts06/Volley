@@ -7,7 +7,7 @@ Calendriers, résultats et classements de nos équipes, lus automatiquement sur 
 
 ## Comment ça marche
 
-1. Toutes les heures entre 6h et 23h, GitHub lance `scripts/update.py`. Le programme relit les pages FFVB décrites dans `config.json` et écrit `data.json`.
+1. Le week-end toutes les heures de 10h à 23h, et en semaine à 8h, 13h et 23h, GitHub lance `scripts/update.py`. Le programme relit les pages FFVB décrites dans `config.json` et écrit `data.json`.
 2. La même tâche republie le site. La page `index.html` lit `data.json` ; le bouton **Actualiser** recharge les dernières données.
 3. Si une page FFVB ne répond pas, les données précédentes de cette compétition sont gardées et un avertissement s'affiche dans l'application.
 

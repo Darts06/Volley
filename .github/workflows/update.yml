@@ -2,8 +2,11 @@ name: Mise à jour FFVB et publication
 
 on:
   schedule:
-    # Toutes les heures à la 7e minute, de 6h à 23h heure de Paris (heures en UTC).
-    - cron: "7 5-22 * * *"
+    # Heures en UTC (Paris = UTC+1 en hiver, UTC+2 en été).
+    # Samedi et dimanche : toutes les heures de 10h à 23h (heure d'hiver de Paris).
+    - cron: "7 9-22 * * 0,6"
+    # Lundi à vendredi : 8h, 13h et 23h (heure d'hiver de Paris).
+    - cron: "7 7,12,22 * * 1-5"
   workflow_dispatch: {}
   push:
     branches: [main]
