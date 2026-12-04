@@ -1,4 +1,4 @@
-# Volley en famille
+# Sport en famille
 
 Onglet **Steph** : tournois de darts, semaines d'astreinte et autres événements saisis à la main (dossier `steph/`, voir `steph/LISEZMOI.md`).
 
