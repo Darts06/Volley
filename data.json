@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-04T23:12+01:00",
- "updated": "2026-12-04T23:12+01:00",
+ "checked": "2026-12-04T23:18+01:00",
+ "updated": "2026-12-04T23:18+01:00",
  "errors": [],
  "teams": [
   {
@@ -1880,6 +1880,18 @@
    "lieu": "39 Av. Jean Moulin, 06340 Drap",
    "debut": "2027-01-30",
    "fin": "2027-01-31",
+   "heure_debut": "08:30",
+   "heure_fin": "18:00",
+   "infos": "Open de comité"
+  },
+  {
+   "file": "2027-02-06-darts-open-de-fayence.json",
+   "dir": "steph",
+   "type": "darts",
+   "nom": "Open de Fayence",
+   "lieu": "5 Pl. St Jean-Baptiste, 83440 Fayence",
+   "debut": "2027-02-06",
+   "fin": "2027-02-07",
    "heure_debut": "08:30",
    "heure_fin": "18:00",
    "infos": "Open de comité"
