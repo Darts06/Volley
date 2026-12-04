@@ -1,5 +1,5 @@
 {
-const VERSION="1.6";
+const VERSION="1.7";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -37,17 +37,18 @@ const ctag=k=>`<span class="ct" style="background:${esc(COMPS[k].couleur)}">${es
 const jlab=m=>m.group.lab==="Plateau"?"Plateau":`${m.group.lab} ${String(m.j).replace(/^0/,"")}`;
 
 function rowMatch(m,showTeam){
-  const time=m.h?(m.plateau?"plateau dès "+hh(m.h):hh(m.h)):"";
+  const time=m.h?(m.plateau?"dès "+hh(m.h):hh(m.h)):"";
   const date=`<div class="d">${m.dt.getDate()} ${esc(MOIS[m.dt.getMonth()])}<small>${esc(JOURS[m.dt.getDay()])}${time?" "+esc(time):""}</small></div>`;
   const who=showTeam?`<small>${esc(m.team.court)} · ${esc(m.team.categorie)}</small>`:"";
-  if(m.exempt) return `<div class="m">${date}<div class="opp">${ctag(m.comp)}Exempt<small>${esc(jlab(m))} · pas de match</small>${who}</div><div></div></div>`;
+  if(m.exempt) return `<div class="m">${date}<div class="opp"><div class="tags">${ctag(m.comp)}</div><span class="nm">Exempt</span><small>${esc(jlab(m))} · pas de match</small>${who}</div></div>`;
   const tag=`<span class="tag ${m.home?"dom":""}">${m.home?"Dom.":"Ext."}</span>`;
   let res="";
   if(m.played){
     const forf=m.my==="P"||m.their==="P";
-    res=`<div class="res"><span class="sc ${m.win?"W":"L"}">${esc(m.my==="P"?"F":m.my)}–${esc(m.their==="P"?"F":m.their)}</span><div class="sets">${forf?"<i>forfait</i>":m.setsMine.map(([a,b])=>`<i class="${a>b?"w":""}">${a}-${b}</i>`).join("")}</div></div>`;
-  } else if(m.dt<today) res=`<div class="res"><span class="sc N">?</span><div class="sets"><i>score non saisi</i></div></div>`;
-  return `<div class="m">${date}<div class="opp">${ctag(m.comp)}${tag}${esc(nice(m.opp))}<small>${m.salle?esc(nice(m.salle))+" · ":""}${esc(jlab(m))}</small>${who}</div>${res}</div>`;
+    res=`<div class="res"><span class="sc ${m.win?"W":"L"}">${esc(m.my==="P"?"F":m.my)}–${esc(m.their==="P"?"F":m.their)}</span></div><div class="sets">${forf?"<i>forfait</i>":m.setsMine.map(([a,b])=>`<i class="${a>b?"w":""}">${a}-${b}</i>`).join("")}</div>`;
+  } else if(m.dt<today) res=`<div class="res"><span class="sc N">?</span></div><div class="sets"><i>score non saisi</i></div>`;
+  const info=[m.salle?nice(m.salle):"",jlab(m),m.plateau?"plateau":""].filter(Boolean).map(esc).join(" · ");
+  return `<div class="m">${date}<div class="opp"><div class="tags">${ctag(m.comp)}${tag}</div><span class="nm">${esc(nice(m.opp))}</span><small>${info}</small>${who}</div>${res}</div>`;
 }
 
 function table(g,team){
@@ -112,7 +113,7 @@ function viewAgenda(){
 }
 
 /* ---------- Agenda perso (onglet Steph) ---------- */
-const TYPES={darts:{nom:"Darts",color:"#b91c1c"},astreinte:{nom:"Astreinte",color:"#0e7490"},autre:{nom:"Autre",color:"#475569"}};
+const TYPES={darts:{nom:"Darts",color:"#b91c1c"},astreinte:{nom:"Astreinte",color:"#0e7490"},autre:{nom:"Autre",color:"#78716c"}};
 const typeOf=e=>TYPES[e.type]?e.type:"darts";
 let gestion=false;try{gestion=localStorage.getItem("volley-gestion")==="1"}catch(e){}
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
@@ -129,19 +130,26 @@ function hRange(e){
   if(e.heure_fin) return `jusqu'à ${hh(e.heure_fin)}`;
   return "";
 }
+function nDays(e){let n=Math.round((e.dtEnd-e.dt)/864e5)+1;if(n>1&&e.heure_debut&&e.heure_fin&&e.heure_fin<=e.heure_debut)n--;return n}
+function whenText(e){
+  if(+e.dt===+e.dtEnd){const h=hRange(e);return fmtD(e.dt)+(h?" · "+h:"")}
+  if(!e.heure_debut&&!e.heure_fin) return dRange(e);
+  if(e.type!=="astreinte"){const h=hRange(e);return dRange(e)+(h?" · "+h:"")}
+  return `${fmtD(e.dt)}${e.heure_debut?" "+hh(e.heure_debut):""} → ${fmtD(e.dtEnd)}${e.heure_fin?" "+hh(e.heure_fin):""}`;
+}
 const ptag=e=>`<span class="ct" style="background:${TYPES[e.type].color}">${TYPES[e.type].nom}</span>`;
 const repo=()=>DATA.repo||"Darts06/Volley";
 const details=e=>[e.lieu,e.infos].filter(Boolean).map(esc).join(" · ");
 function rowPerso(e,manage){
-  const days=Math.round((e.dtEnd-e.dt)/864e5)+1, h=hRange(e), dir=e.dir||"steph";
+  const days=nDays(e), dir=e.dir||"steph";
   const links=manage?`<div class="dlinks"><a href="https://github.com/${esc(repo())}/edit/main/${esc(dir)}/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Modifier</a><a href="https://github.com/${esc(repo())}/delete/main/${esc(dir)}/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Supprimer</a></div>`:"";
   return `<div class="m">
     <div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${days>1?` · ${days} jours`:""}</small></div>
-    <div class="opp">${ptag(e)}${esc(e.nom)}<small>${esc(dRange(e))}${h?" · "+esc(h):""}</small>${details(e)?`<small>${details(e)}</small>`:""}${links}</div><div></div></div>`;
+    <div class="opp"><div class="tags">${ptag(e)}</div><span class="nm">${esc(e.nom)}</span><small>${esc(whenText(e))}</small>${details(e)?`<small>${details(e)}</small>`:""}${links}</div></div>`;
 }
 function persoAgendaRow(e){
-  const h=hRange(e);
-  return {dt:e.dt,h:e.heure_debut||"",html:`<div class="m"><div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${h?" "+esc(h):""}</small></div><div class="opp">${ptag(e)}${esc(e.nom)}<small>${e.lieu?esc(e.lieu)+" · ":""}${esc(dRange(e))}</small><small>Steph</small></div><div></div></div>`};
+  const days=nDays(e);
+  return {dt:e.dt,h:e.heure_debut||"",html:`<div class="m"><div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${days>1?` · ${days} jours`:""}</small></div><div class="opp"><div class="tags">${ptag(e)}</div><span class="nm">${esc(e.nom)}</span><small>${esc(whenText(e))}</small><small>${e.lieu?esc(e.lieu)+" · ":""}Steph</small></div></div>`};
 }
 let pfilt="";
 function viewPerso(){
@@ -150,10 +158,10 @@ function viewPerso(){
   const ev=present.includes(pfilt)?all.filter(e=>e.type===pfilt):all;
   const up=ev.filter(e=>e.dtEnd>=today), past=ev.filter(e=>e.dtEnd<today).reverse();
   const next=up[0], now=next&&next.dt<=today;
-  const where=next?[next.lieu,hRange(next),next.infos].filter(Boolean).map(esc).join(" · "):"";
+  const where=next?[next.lieu,next.infos].filter(Boolean).map(esc).join(" · "):"";
   const brd=next?`<div class="lab">${now?"En cours":"Prochain événement"} · ${TYPES[next.type].nom}</div>
     <div class="when">${esc(next.nom)}</div>
-    <div class="t me">${esc(dRange(next))}</div>
+    <div class="t me">${esc(whenText(next))}</div>
     ${where?`<div class="where">${where}</div>`:""}`
     :`<div class="lab">Steph</div><div class="when">Rien de prévu</div><div class="where">${gestion?"Ajoutez un tournoi, une astreinte ou un autre événement avec le formulaire ci-dessous.":"Les prochains tournois et astreintes apparaîtront ici."}</div>`;
   const errs=gestion&&(DATA.perso_errors||[]).length?`<div class="warn">Fiches ignorées car incomplètes : ${esc(DATA.perso_errors.join(" ; "))}</div>`:"";
