@@ -1,5 +1,7 @@
 # Volley en famille
 
+Onglet **Darts** : opens et tournois saisis à la main (dossier `darts/`, voir `darts/LISEZMOI.md`).
+
 Calendriers, résultats et classements de nos équipes, lus automatiquement sur le site de gestion sportive de la FFVB.
 
 - **Racing Club de Cannes, M15 féminines** : Régionale (ligue PACA), Départementale (comité 06), Coupe et Challenge de France, tournoi de qualification.

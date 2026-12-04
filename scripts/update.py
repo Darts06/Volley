@@ -155,6 +155,37 @@ def read_comp(saison, team, comp, old=()):
     raise ValueError(f"type inconnu : {t}")
 
 
+DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HOUR = re.compile(r"^\d{1,2}:\d{2}$")
+
+
+def read_darts():
+    """Lit les fiches de tournois de darts (un fichier JSON par événement dans darts/)."""
+    events, errors = [], []
+    for p in sorted((ROOT / "darts").glob("*.json")):
+        try:
+            e = json.loads(p.read_text(encoding="utf-8"))
+            nom, lieu = str(e.get("nom", "")).strip(), str(e.get("lieu", "")).strip()
+            debut = str(e.get("debut", "")).strip()
+            fin = str(e.get("fin", "") or debut).strip()
+            hd, hf = str(e.get("heure_debut", "") or "").strip(), str(e.get("heure_fin", "") or "").strip()
+            if not nom:
+                raise ValueError("le nom de l'événement manque")
+            if not DAY.match(debut):
+                raise ValueError("date de début au format AAAA-MM-JJ attendue")
+            if not DAY.match(fin) or fin < debut:
+                raise ValueError("date de fin invalide")
+            for h in (hd, hf):
+                if h and not HOUR.match(h):
+                    raise ValueError(f"heure « {h} » au format HH:MM attendue")
+            events.append({"file": p.name, "nom": nom, "lieu": lieu, "debut": debut, "fin": fin,
+                           "heure_debut": hd, "heure_fin": hf, "infos": str(e.get("infos", "") or "").strip()})
+        except Exception as ex:  # noqa: BLE001
+            errors.append(f"{p.name} : {ex}")
+    events.sort(key=lambda e: (e["debut"], e["heure_debut"], e["nom"]))
+    return events, errors
+
+
 def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     out_path = ROOT / "data.json"
@@ -181,17 +212,22 @@ def main():
     now = datetime.now(ZoneInfo("Europe/Paris")).isoformat(timespec="minutes")
     teams = [{k: t[k] for k in ("id", "nom_ffvb", "court", "categorie")} | {"comps": [f"{t['id']}-{c['id']}" for c in t["competitions"]]}
              for t in cfg["equipes"]]
-    content_changed = comps != old.get("comps") or teams != old.get("teams")
+    darts, darts_errors = read_darts()
+    content_changed = (comps != old.get("comps") or teams != old.get("teams")
+                       or darts != old.get("darts") or darts_errors != old.get("darts_errors"))
     data = {
         "checked": now,
         "updated": now if content_changed else old.get("updated", now),
         "errors": errors,
         "teams": teams,
         "comps": comps,
+        "repo": cfg.get("github", ""),
+        "darts": darts,
+        "darts_errors": darts_errors,
     }
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(comps)} compétitions, {len(errors)} erreur(s), changement : {content_changed}")
-    for e in errors:
+    for e in errors + darts_errors:
         print("  !", e)
     # Échec seulement si rien n'a pu être lu et qu'aucune donnée précédente n'existe.
     return 1 if errors and len(errors) == len(comps) and not old_groups else 0
