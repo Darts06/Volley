@@ -1,0 +1,77 @@
+{
+  "saison": "2026/2027",
+  "equipes": [
+    {
+      "id": "rcc",
+      "nom_ffvb": "RACING CLUB DE CANNES",
+      "court": "RC Cannes",
+      "categorie": "M15 Féminines",
+      "competitions": [
+        {
+          "id": "reg",
+          "nom": "Régionale",
+          "titre": "Championnat régional M15 féminin · poule A (ligue PACA)",
+          "couleur": "#0b3a8c",
+          "type": "poule",
+          "codent": "LICA",
+          "poule": "MFA"
+        },
+        {
+          "id": "dep",
+          "nom": "Départementale",
+          "titre": "M15 féminines · poule A (comité 06)",
+          "couleur": "#2f7d6d",
+          "type": "poule",
+          "codent": "PTCA06",
+          "poule": "MFA"
+        },
+        {
+          "id": "chal",
+          "nom": "Challenge de France",
+          "titre": "Challenge de France M15 féminin",
+          "couleur": "#c76a00",
+          "type": "coupe",
+          "codent": "ACJEUNES",
+          "division": "NFX",
+          "tours": 3
+        },
+        {
+          "id": "cdf",
+          "nom": "Coupe de France",
+          "titre": "Coupe de France M15 féminin",
+          "couleur": "#b4232c",
+          "type": "coupe",
+          "codent": "ACJEUNES",
+          "division": "MFX",
+          "tours": 4
+        },
+        {
+          "id": "qual",
+          "nom": "Qualif. régionale",
+          "titre": "Tournoi de qualification au championnat régional M15 F (comité 06)",
+          "couleur": "#6b5aa6",
+          "type": "tournoi",
+          "codent": "PTCA06",
+          "poule": "Q5F"
+        }
+      ]
+    },
+    {
+      "id": "aslm",
+      "nom_ffvb": "ASLM 1",
+      "court": "ASLM 1",
+      "categorie": "Élite/Accession",
+      "competitions": [
+        {
+          "id": "loi",
+          "nom": "Élite/Accession",
+          "titre": "Championnat loisirs Élite/Accession · poule A (comité 06)",
+          "couleur": "#475569",
+          "type": "poule",
+          "codent": "PTCA06",
+          "poule": "APA"
+        }
+      ]
+    }
+  ]
+}

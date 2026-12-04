@@ -1,0 +1,1861 @@
+{
+ "checked": "2026-12-04T19:55+01:00",
+ "updated": "2026-12-04T19:55+01:00",
+ "errors": [],
+ "teams": [
+  {
+   "id": "rcc",
+   "nom_ffvb": "RACING CLUB DE CANNES",
+   "court": "RC Cannes",
+   "categorie": "M15 Féminines",
+   "comps": [
+    "rcc-reg",
+    "rcc-dep",
+    "rcc-chal",
+    "rcc-cdf",
+    "rcc-qual"
+   ]
+  },
+  {
+   "id": "aslm",
+   "nom_ffvb": "ASLM 1",
+   "court": "ASLM 1",
+   "categorie": "Élite/Accession",
+   "comps": [
+    "aslm-loi"
+   ]
+  }
+ ],
+ "comps": [
+  {
+   "key": "rcc-reg",
+   "team": "rcc",
+   "id": "reg",
+   "nom": "Régionale",
+   "titre": "Championnat régional M15 féminin · poule A (ligue PACA)",
+   "couleur": "#0b3a8c",
+   "groups": [
+    {
+     "label": "Poule A",
+     "lab": "Journée",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LICA&poule=MFA&calend=COMPLET",
+     "todo": false,
+     "st": [
+      [
+       "VIRTUS LE CANNET",
+       6,
+       2,
+       2,
+       0,
+       6,
+       0,
+       150,
+       88
+      ],
+      [
+       "FREJUS VAR VOLLEY",
+       5,
+       2,
+       2,
+       0,
+       6,
+       2,
+       183,
+       171
+      ],
+      [
+       "MANDELIEU LA NAPOULE V.B.",
+       4,
+       2,
+       1,
+       1,
+       5,
+       3,
+       187,
+       154
+      ],
+      [
+       "DRAGUIGNAN UNION CLUB VAR VB",
+       2,
+       2,
+       1,
+       1,
+       3,
+       5,
+       149,
+       181
+      ],
+      [
+       "RACING CLUB DE CANNES",
+       1,
+       2,
+       0,
+       2,
+       2,
+       6,
+       165,
+       180
+      ],
+      [
+       "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
+       0,
+       2,
+       0,
+       2,
+       0,
+       6,
+       90,
+       150
+      ]
+     ],
+     "m": [
+      {
+       "j": "01",
+       "code": "MFA001",
+       "d": "14/11/26",
+       "h": "17:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:16, 25:20, 25:10",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MFA002",
+       "d": "15/11/26",
+       "h": "16:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "FREJUS VAR VOLLEY",
+       "sd": "0",
+       "se": "3",
+       "sets": "17:25, 19:25, 23:25",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MFA003",
+       "d": "14/11/26",
+       "h": "13:00",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "DRAGUIGNAN UNION CLUB VAR VB",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:10, 25:18, 25:16",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFA004",
+       "d": "29/11/26",
+       "h": "10:30",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:12, 25:20, 25:12",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFA005",
+       "d": "29/11/26",
+       "h": "14:00",
+       "dom": "DRAGUIGNAN UNION CLUB VAR VB",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "3",
+       "se": "2",
+       "sets": "16:25, 26:24, 23:25, 25:21, 15:11",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFA006",
+       "d": "28/11/26",
+       "h": "14:30",
+       "dom": "FREJUS VAR VOLLEY",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "3",
+       "se": "2",
+       "sets": "26:24, 24:26, 25:23, 17:25, 16:14",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "MFA007",
+       "d": "12/12/26",
+       "h": "14:00",
+       "dom": "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
+       "ext": "FREJUS VAR VOLLEY",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE DE COSTEBELLE"
+      },
+      {
+       "j": "03",
+       "code": "MFA008",
+       "d": "13/12/26",
+       "h": "17:00",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "DRAGUIGNAN UNION CLUB VAR VB",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "LES MIMOSAS"
+      },
+      {
+       "j": "03",
+       "code": "MFA009",
+       "d": "12/12/26",
+       "h": "14:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "VIRTUS LE CANNET",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE CAPRON"
+      },
+      {
+       "j": "04",
+       "code": "MFA010",
+       "d": "23/01/27",
+       "h": "14:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE CAPRON"
+      },
+      {
+       "j": "04",
+       "code": "MFA011",
+       "d": "10/01/27",
+       "h": "11:00",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "MAILLAN"
+      },
+      {
+       "j": "04",
+       "code": "MFA012",
+       "d": "23/01/27",
+       "h": "13:30",
+       "dom": "DRAGUIGNAN UNION CLUB VAR VB",
+       "ext": "FREJUS VAR VOLLEY",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "COLLÈGE ROSTAND"
+      },
+      {
+       "j": "05",
+       "code": "MFA013",
+       "d": "06/02/27",
+       "h": "13:30",
+       "dom": "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
+       "ext": "DRAGUIGNAN UNION CLUB VAR VB",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE DE COSTEBELLE"
+      },
+      {
+       "j": "05",
+       "code": "MFA014",
+       "d": "05/02/27",
+       "h": "19:00",
+       "dom": "FREJUS VAR VOLLEY",
+       "ext": "VIRTUS LE CANNET",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "PIERRE CLÈRE"
+      },
+      {
+       "j": "05",
+       "code": "MFA015",
+       "d": "06/02/27",
+       "h": "17:00",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "LES MIMOSAS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rcc-dep",
+   "team": "rcc",
+   "id": "dep",
+   "nom": "Départementale",
+   "titre": "M15 féminines · poule A (comité 06)",
+   "couleur": "#2f7d6d",
+   "groups": [
+    {
+     "label": "Poule A",
+     "lab": "Journée",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=MFA&calend=COMPLET",
+     "todo": false,
+     "st": [
+      [
+       "MANDELIEU LA NAPOULE V.B.",
+       9,
+       3,
+       3,
+       0,
+       9,
+       0,
+       225,
+       81
+      ],
+      [
+       "RACING CLUB DE CANNES",
+       9,
+       3,
+       3,
+       0,
+       9,
+       0,
+       225,
+       94
+      ],
+      [
+       "VIRTUS LE CANNET 1",
+       6,
+       2,
+       2,
+       0,
+       6,
+       0,
+       151,
+       93
+      ],
+      [
+       "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       3,
+       2,
+       1,
+       1,
+       3,
+       3,
+       114,
+       75
+      ],
+      [
+       "CLUB OMNISPORTS DE VALBONNE",
+       0,
+       2,
+       0,
+       2,
+       0,
+       6,
+       97,
+       151
+      ],
+      [
+       "PAYS DE FAYENCE VOLLEY-BALL",
+       0,
+       3,
+       0,
+       3,
+       0,
+       9,
+       97,
+       225
+      ],
+      [
+       "VIRTUS LE CANNET 2",
+       -1,
+       3,
+       0,
+       3,
+       0,
+       9,
+       35,
+       225
+      ]
+     ],
+     "m": [
+      {
+       "j": "01",
+       "code": "MFAA001",
+       "d": "14/11/26",
+       "h": "",
+       "dom": "VIRTUS LE CANNET 1",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MFAA002",
+       "d": "15/11/26",
+       "h": "18:00",
+       "dom": "CLUB OMNISPORTS DE VALBONNE",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "0",
+       "se": "3",
+       "sets": "10:25, 12:25, 15:25",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MFAA003",
+       "d": "14/11/26",
+       "h": "15:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "PAYS DE FAYENCE VOLLEY-BALL",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:22, 25:3, 25:11",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MFAA004",
+       "d": "26/11/26",
+       "h": "19:30",
+       "dom": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "ext": "VIRTUS LE CANNET 2",
+       "sd": "3",
+       "se": "P",
+       "sets": "25:0, 25:0, 25:0",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFAA005",
+       "d": "21/11/26",
+       "h": "",
+       "dom": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFAA006",
+       "d": "21/11/26",
+       "h": "15:00",
+       "dom": "VIRTUS LE CANNET 2",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "0",
+       "se": "3",
+       "sets": "4:25, 8:25, 7:25",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFAA007",
+       "d": "21/11/26",
+       "h": "18:00",
+       "dom": "PAYS DE FAYENCE VOLLEY-BALL",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "0",
+       "se": "3",
+       "sets": "9:25, 10:25, 9:25",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MFAA008",
+       "d": "22/11/26",
+       "h": "15:30",
+       "dom": "CLUB OMNISPORTS DE VALBONNE",
+       "ext": "VIRTUS LE CANNET 1",
+       "sd": "0",
+       "se": "3",
+       "sets": "24:26, 20:25, 16:25",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "MFAA009",
+       "d": "29/11/26",
+       "h": "",
+       "dom": "xxxxx",
+       "ext": "CLUB OMNISPORTS DE VALBONNE",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "MFAA010",
+       "d": "28/11/26",
+       "h": "13:00",
+       "dom": "VIRTUS LE CANNET 1",
+       "ext": "PAYS DE FAYENCE VOLLEY-BALL",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:11, 25:15, 25:7",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "MFAA011",
+       "d": "29/11/26",
+       "h": "11:00",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "VIRTUS LE CANNET 2",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:6, 25:6, 25:4",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "MFAA012",
+       "d": "29/11/26",
+       "h": "11:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:16, 25:16, 25:7",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "MFAA013",
+       "d": "12/12/26",
+       "h": "",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "MFAA014",
+       "d": "05/12/26",
+       "h": "18:00",
+       "dom": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE ROGER DUHALDE"
+      },
+      {
+       "j": "04",
+       "code": "MFAA015",
+       "d": "12/12/26",
+       "h": "13:00",
+       "dom": "VIRTUS LE CANNET 2",
+       "ext": "VIRTUS LE CANNET 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "MAILLAN"
+      },
+      {
+       "j": "04",
+       "code": "MFAA016",
+       "d": "12/12/26",
+       "h": "18:00",
+       "dom": "PAYS DE FAYENCE VOLLEY-BALL",
+       "ext": "CLUB OMNISPORTS DE VALBONNE",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "MARIE MAURON, FAYENCE"
+      },
+      {
+       "j": "05",
+       "code": "MFAA017",
+       "d": "19/12/26",
+       "h": "",
+       "dom": "xxxxx",
+       "ext": "PAYS DE FAYENCE VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "MFAA018",
+       "d": "19/12/26",
+       "h": "15:30",
+       "dom": "CLUB OMNISPORTS DE VALBONNE",
+       "ext": "VIRTUS LE CANNET 2",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "MFAA019",
+       "d": "07/12/26",
+       "h": "18:30",
+       "dom": "VIRTUS LE CANNET 1",
+       "ext": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "MAILLAN"
+      },
+      {
+       "j": "05",
+       "code": "MFAA020",
+       "d": "19/12/26",
+       "h": "17:00",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "06",
+       "code": "MFAA021",
+       "d": "16/01/27",
+       "h": "",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "06",
+       "code": "MFAA022",
+       "d": "16/01/27",
+       "h": "16:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "VIRTUS LE CANNET 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "06",
+       "code": "MFAA023",
+       "d": "16/01/27",
+       "h": "18:00",
+       "dom": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "ext": "CLUB OMNISPORTS DE VALBONNE",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "06",
+       "code": "MFAA024",
+       "d": "17/01/27",
+       "h": "11:00",
+       "dom": "VIRTUS LE CANNET 2",
+       "ext": "PAYS DE FAYENCE VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "07",
+       "code": "MFAA025",
+       "d": "23/01/27",
+       "h": "",
+       "dom": "xxxxx",
+       "ext": "VIRTUS LE CANNET 2",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "07",
+       "code": "MFAA026",
+       "d": "23/01/27",
+       "h": "14:00",
+       "dom": "PAYS DE FAYENCE VOLLEY-BALL",
+       "ext": "MOUGINS COTE D'AZUR VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "07",
+       "code": "MFAA027",
+       "d": "23/01/27",
+       "h": "15:30",
+       "dom": "CLUB OMNISPORTS DE VALBONNE",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "07",
+       "code": "MFAA028",
+       "d": "23/01/27",
+       "h": "13:00",
+       "dom": "VIRTUS LE CANNET 1",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rcc-chal",
+   "team": "rcc",
+   "id": "chal",
+   "nom": "Challenge de France",
+   "titre": "Challenge de France M15 féminin",
+   "couleur": "#c76a00",
+   "groups": [
+    {
+     "label": "Tour 3 · poule NFS",
+     "lab": "Tour",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=NFX&tour=03",
+     "todo": true,
+     "st": [
+      [
+       "MARSEILLE VOLLEY 13",
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "DRAGUIGNAN UNION CLUB VAR VB",
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "RACING CLUB DE CANNES",
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "m": [
+      {
+       "j": "03",
+       "code": "NFS007",
+       "d": "06/12/26",
+       "h": "11:00",
+       "dom": "MARSEILLE VOLLEY 13",
+       "ext": "DRAGUIGNAN UNION CLUB VAR VB",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE DE LA ROSE, FUVEAU"
+      },
+      {
+       "j": "03",
+       "code": "NFS008",
+       "d": "06/12/26",
+       "h": "",
+       "dom": "DRAGUIGNAN UNION CLUB VAR VB",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE DE LA ROSE, FUVEAU"
+      },
+      {
+       "j": "03",
+       "code": "NFS009",
+       "d": "06/12/26",
+       "h": "",
+       "dom": "MARSEILLE VOLLEY 13",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE DE LA ROSE, FUVEAU"
+      }
+     ]
+    },
+    {
+     "label": "Tour 2 · poule NG2",
+     "lab": "Tour",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=NFX&tour=02",
+     "todo": false,
+     "st": [
+      [
+       "RACING CLUB DE CANNES",
+       4,
+       2,
+       2,
+       0,
+       4,
+       0,
+       100,
+       63
+      ],
+      [
+       "RIVE SUD VOLLEY-BALL",
+       3,
+       2,
+       1,
+       1,
+       2,
+       3,
+       99,
+       108
+      ],
+      [
+       "VOLLEY BALL OLLIOULAIS",
+       2,
+       2,
+       0,
+       2,
+       1,
+       4,
+       84,
+       112
+      ]
+     ],
+     "m": [
+      {
+       "j": "02",
+       "code": "NG2001",
+       "d": "08/11/26",
+       "h": "12:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "VOLLEY BALL OLLIOULAIS",
+       "sd": "2",
+       "se": "0",
+       "sets": "25:13, 25:13",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "NG2002",
+       "d": "08/11/26",
+       "h": "",
+       "dom": "VOLLEY BALL OLLIOULAIS",
+       "ext": "RIVE SUD VOLLEY-BALL",
+       "sd": "1",
+       "se": "2",
+       "sets": "23:25, 25:22, 10:15",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "NG2003",
+       "d": "08/11/26",
+       "h": "",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "RIVE SUD VOLLEY-BALL",
+       "sd": "2",
+       "se": "0",
+       "sets": "25:14, 25:23",
+       "salle": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rcc-cdf",
+   "team": "rcc",
+   "id": "cdf",
+   "nom": "Coupe de France",
+   "titre": "Coupe de France M15 féminin",
+   "couleur": "#b4232c",
+   "groups": [
+    {
+     "label": "Tour 2 · poule MGF",
+     "lab": "Tour",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=MFX&tour=02",
+     "todo": false,
+     "st": [
+      [
+       "VIRTUS LE CANNET",
+       4,
+       2,
+       2,
+       0,
+       4,
+       0,
+       101,
+       68
+      ],
+      [
+       "FREJUS VAR VOLLEY",
+       3,
+       2,
+       1,
+       1,
+       2,
+       2,
+       85,
+       69
+      ],
+      [
+       "RACING CLUB DE CANNES",
+       2,
+       2,
+       0,
+       2,
+       0,
+       4,
+       52,
+       101
+      ]
+     ],
+     "m": [
+      {
+       "j": "02",
+       "code": "MGF004",
+       "d": "25/10/26",
+       "h": "11:00",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "2",
+       "se": "0",
+       "sets": "25:9, 26:24",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MGF005",
+       "d": "25/10/26",
+       "h": "",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "FREJUS VAR VOLLEY",
+       "sd": "0",
+       "se": "2",
+       "sets": "14:25, 5:25",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "MGF006",
+       "d": "25/10/26",
+       "h": "",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "FREJUS VAR VOLLEY",
+       "sd": "2",
+       "se": "0",
+       "sets": "25:18, 25:17",
+       "salle": ""
+      }
+     ]
+    },
+    {
+     "label": "Tour 1 · poule MGZ",
+     "lab": "Tour",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=MFX&tour=01",
+     "todo": false,
+     "st": [
+      [
+       "SAINTE-MAXIME COGOLIN VOLLEY",
+       4,
+       2,
+       2,
+       0,
+       4,
+       0,
+       100,
+       75
+      ],
+      [
+       "RACING CLUB DE CANNES",
+       3,
+       2,
+       1,
+       1,
+       2,
+       2,
+       91,
+       96
+      ],
+      [
+       "ASS SPORTIVE DE MONACO",
+       2,
+       2,
+       0,
+       2,
+       0,
+       4,
+       81,
+       101
+      ]
+     ],
+     "m": [
+      {
+       "j": "01",
+       "code": "MGZ001",
+       "d": "04/10/26",
+       "h": "11:00",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "ASS SPORTIVE DE MONACO",
+       "sd": "2",
+       "se": "0",
+       "sets": "26:24, 25:22",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MGZ002",
+       "d": "04/10/26",
+       "h": "",
+       "dom": "ASS SPORTIVE DE MONACO",
+       "ext": "SAINTE-MAXIME COGOLIN VOLLEY",
+       "sd": "0",
+       "se": "2",
+       "sets": "22:25, 13:25",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "MGZ003",
+       "d": "04/10/26",
+       "h": "",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "SAINTE-MAXIME COGOLIN VOLLEY",
+       "sd": "0",
+       "se": "2",
+       "sets": "19:25, 21:25",
+       "salle": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rcc-qual",
+   "team": "rcc",
+   "id": "qual",
+   "nom": "Qualif. régionale",
+   "titre": "Tournoi de qualification au championnat régional M15 F (comité 06)",
+   "couleur": "#6b5aa6",
+   "groups": [
+    {
+     "label": "Plateau du 11 octobre",
+     "lab": "Plateau",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=Q5F&calend=COMPLET",
+     "todo": false,
+     "st": [
+      [
+       "VIRTUS LE CANNET",
+       9,
+       3,
+       3,
+       0,
+       6,
+       1,
+       157,
+       95
+      ],
+      [
+       "MANDELIEU LA NAPOULE V.B.",
+       6,
+       3,
+       2,
+       1,
+       5,
+       3,
+       172,
+       137
+      ],
+      [
+       "RACING CLUB DE CANNES",
+       3,
+       3,
+       1,
+       2,
+       2,
+       4,
+       100,
+       144
+      ],
+      [
+       "US CAGNES VOLLEY-BALL",
+       0,
+       3,
+       0,
+       3,
+       1,
+       6,
+       111,
+       164
+      ]
+     ],
+     "m": [
+      {
+       "j": "01",
+       "code": "Q5FA001",
+       "d": "11/10/26",
+       "h": "09:30",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "US CAGNES VOLLEY-BALL",
+       "sd": "2",
+       "se": "0",
+       "sets": "25:7, 25:5",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "Q5FA002",
+       "d": "11/10/26",
+       "h": "09:30",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "0",
+       "se": "2",
+       "sets": "12:25, 13:25",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "Q5FA003",
+       "d": "11/10/26",
+       "h": "09:30",
+       "dom": "RACING CLUB DE CANNES",
+       "ext": "US CAGNES VOLLEY-BALL",
+       "sd": "2",
+       "se": "0",
+       "sets": "26:24, 25:20",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "Q5FA004",
+       "d": "11/10/26",
+       "h": "09:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "VIRTUS LE CANNET",
+       "sd": "1",
+       "se": "2",
+       "sets": "22:25, 25:17, 12:15",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "Q5FA005",
+       "d": "11/10/26",
+       "h": "09:30",
+       "dom": "US CAGNES VOLLEY-BALL",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "1",
+       "se": "2",
+       "sets": "25:22, 24:26, 6:15",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "Q5FA006",
+       "d": "11/10/26",
+       "h": "09:30",
+       "dom": "VIRTUS LE CANNET",
+       "ext": "RACING CLUB DE CANNES",
+       "sd": "2",
+       "se": "0",
+       "sets": "25:13, 25:11",
+       "salle": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "aslm-loi",
+   "team": "aslm",
+   "id": "loi",
+   "nom": "Élite/Accession",
+   "titre": "Championnat loisirs Élite/Accession · poule A (comité 06)",
+   "couleur": "#475569",
+   "groups": [
+    {
+     "label": "Poule A",
+     "lab": "Journée",
+     "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=APA&calend=COMPLET",
+     "todo": false,
+     "st": [
+      [
+       "MANDELIEU LA NAPOULE V.B.",
+       15,
+       5,
+       5,
+       0,
+       15,
+       4,
+       463,
+       403
+      ],
+      [
+       "COV 1",
+       12,
+       6,
+       5,
+       1,
+       16,
+       10,
+       591,
+       549
+      ],
+      [
+       "PGVB 1",
+       10,
+       5,
+       3,
+       2,
+       12,
+       7,
+       448,
+       406
+      ],
+      [
+       "PDFVB 1",
+       8,
+       5,
+       3,
+       2,
+       11,
+       9,
+       443,
+       400
+      ],
+      [
+       "BIOT VOLLEY-BALL",
+       7,
+       4,
+       2,
+       2,
+       9,
+       7,
+       367,
+       332
+      ],
+      [
+       "AS CANNES VOLLEY-BALL",
+       7,
+       4,
+       2,
+       2,
+       9,
+       7,
+       336,
+       340
+      ],
+      [
+       "ASLM 1",
+       6,
+       5,
+       2,
+       3,
+       7,
+       10,
+       387,
+       373
+      ],
+      [
+       "ETOILE SPORTIVE DE VILLENEUVE",
+       1,
+       5,
+       0,
+       5,
+       3,
+       15,
+       335,
+       436
+      ],
+      [
+       "US CAGNES 1",
+       0,
+       5,
+       0,
+       5,
+       2,
+       15,
+       292,
+       423
+      ]
+     ],
+     "m": [
+      {
+       "j": "01",
+       "code": "APAA001",
+       "d": "15/10/26",
+       "h": "19:45",
+       "dom": "AS CANNES VOLLEY-BALL",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "APAA002",
+       "d": "15/10/26",
+       "h": "20:00",
+       "dom": "ASLM 1",
+       "ext": "US CAGNES 1",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:21, 25:10, 25:12",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "APAA003",
+       "d": "12/10/26",
+       "h": "20:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "PGVB 1",
+       "sd": "3",
+       "se": "1",
+       "sets": "25:20, 21:25, 30:28, 25:23",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "APAA004",
+       "d": "12/10/26",
+       "h": "20:15",
+       "dom": "BIOT VOLLEY-BALL",
+       "ext": "PDFVB 1",
+       "sd": "3",
+       "se": "1",
+       "sets": "25:19, 18:25, 25:12, 25:16",
+       "salle": ""
+      },
+      {
+       "j": "01",
+       "code": "APAA005",
+       "d": "12/10/26",
+       "h": "19:30",
+       "dom": "COV 1",
+       "ext": "ETOILE SPORTIVE DE VILLENEUVE",
+       "sd": "3",
+       "se": "2",
+       "sets": "26:24, 20:25, 25:27, 25:17, 15:7",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "APAA006",
+       "d": "02/11/26",
+       "h": "19:30",
+       "dom": "COV 1",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "APAA007",
+       "d": "02/11/26",
+       "h": "20:45",
+       "dom": "ETOILE SPORTIVE DE VILLENEUVE",
+       "ext": "BIOT VOLLEY-BALL",
+       "sd": "0",
+       "se": "3",
+       "sets": "17:25, 25:27, 19:25",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "APAA008",
+       "d": "05/11/26",
+       "h": "20:30",
+       "dom": "PDFVB 1",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "1",
+       "se": "3",
+       "sets": "23:25, 25:22, 18:25, 22:25",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "APAA009",
+       "d": "12/11/26",
+       "h": "20:00",
+       "dom": "PGVB 1",
+       "ext": "ASLM 1",
+       "sd": "3",
+       "se": "0",
+       "sets": "27:25, 25:21, 25:22",
+       "salle": ""
+      },
+      {
+       "j": "02",
+       "code": "APAA010",
+       "d": "04/11/26",
+       "h": "20:30",
+       "dom": "US CAGNES 1",
+       "ext": "AS CANNES VOLLEY-BALL",
+       "sd": "1",
+       "se": "3",
+       "sets": "23:25, 11:25, 27:25, 15:25",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "APAA011",
+       "d": "16/11/26",
+       "h": "20:00",
+       "dom": "xxxxx",
+       "ext": "US CAGNES 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "APAA012",
+       "d": "19/11/26",
+       "h": "19:45",
+       "dom": "AS CANNES VOLLEY-BALL",
+       "ext": "PGVB 1",
+       "sd": "1",
+       "se": "3",
+       "sets": "29:27, 17:25, 17:25, 18:25",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "APAA013",
+       "d": "19/11/26",
+       "h": "20:00",
+       "dom": "ASLM 1",
+       "ext": "PDFVB 1",
+       "sd": "1",
+       "se": "3",
+       "sets": "16:25, 25:23, 20:25, 22:25",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "APAA014",
+       "d": "16/11/26",
+       "h": "20:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "ETOILE SPORTIVE DE VILLENEUVE",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:15, 25:12, 25:17",
+       "salle": ""
+      },
+      {
+       "j": "03",
+       "code": "APAA015",
+       "d": "16/11/26",
+       "h": "20:15",
+       "dom": "BIOT VOLLEY-BALL",
+       "ext": "COV 1",
+       "sd": "2",
+       "se": "3",
+       "sets": "22:25, 31:29, 25:16, 19:25, 14:16",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "APAA016",
+       "d": "23/11/26",
+       "h": "20:15",
+       "dom": "BIOT VOLLEY-BALL",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "APAA017",
+       "d": "23/11/26",
+       "h": "19:30",
+       "dom": "COV 1",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "1",
+       "se": "3",
+       "sets": "28:26, 24:26, 22:25, 15:25",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "APAA018",
+       "d": "23/11/26",
+       "h": "20:45",
+       "dom": "ETOILE SPORTIVE DE VILLENEUVE",
+       "ext": "ASLM 1",
+       "sd": "1",
+       "se": "3",
+       "sets": "25:23, 19:25, 13:25, 21:25",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "APAA019",
+       "d": "24/11/26",
+       "h": "20:30",
+       "dom": "PDFVB 1",
+       "ext": "AS CANNES VOLLEY-BALL",
+       "sd": "3",
+       "se": "2",
+       "sets": "23:25, 25:11, 25:13, 22:25, 15:6",
+       "salle": ""
+      },
+      {
+       "j": "04",
+       "code": "APAA020",
+       "d": "26/11/26",
+       "h": "20:00",
+       "dom": "PGVB 1",
+       "ext": "US CAGNES 1",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:13, 25:17, 25:21",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "APAA021",
+       "d": "30/11/26",
+       "h": "20:00",
+       "dom": "xxxxx",
+       "ext": "PGVB 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "APAA022",
+       "d": "02/12/26",
+       "h": "20:30",
+       "dom": "US CAGNES 1",
+       "ext": "PDFVB 1",
+       "sd": "0",
+       "se": "3",
+       "sets": "17:25, 14:25, 16:25",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "APAA023",
+       "d": "03/12/26",
+       "h": "19:45",
+       "dom": "AS CANNES VOLLEY-BALL",
+       "ext": "ETOILE SPORTIVE DE VILLENEUVE",
+       "sd": "3",
+       "se": "0",
+       "sets": "25:8, 25:21, 25:23",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "APAA024",
+       "d": "03/12/26",
+       "h": "20:00",
+       "dom": "ASLM 1",
+       "ext": "COV 1",
+       "sd": "0",
+       "se": "3",
+       "sets": "21:25, 17:25, 25:27",
+       "salle": ""
+      },
+      {
+       "j": "05",
+       "code": "APAA025",
+       "d": "30/11/26",
+       "h": "20:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "BIOT VOLLEY-BALL",
+       "sd": "3",
+       "se": "1",
+       "sets": "13:25, 25:21, 25:22, 25:18",
+       "salle": ""
+      },
+      {
+       "j": "06",
+       "code": "APAA026",
+       "d": "07/12/26",
+       "h": "20:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "06",
+       "code": "APAA027",
+       "d": "07/12/26",
+       "h": "20:15",
+       "dom": "BIOT VOLLEY-BALL",
+       "ext": "ASLM 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE EGANAUDE"
+      },
+      {
+       "j": "06",
+       "code": "APAA028",
+       "d": "07/12/26",
+       "h": "19:30",
+       "dom": "COV 1",
+       "ext": "AS CANNES VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE DES BOUILLIDES"
+      },
+      {
+       "j": "06",
+       "code": "APAA029",
+       "d": "07/12/26",
+       "h": "20:45",
+       "dom": "ETOILE SPORTIVE DE VILLENEUVE",
+       "ext": "US CAGNES 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GRANELLE"
+      },
+      {
+       "j": "06",
+       "code": "APAA030",
+       "d": "08/12/26",
+       "h": "20:30",
+       "dom": "PDFVB 1",
+       "ext": "PGVB 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "LÉONARD DE VINCI"
+      },
+      {
+       "j": "07",
+       "code": "APAA031",
+       "d": "14/12/26",
+       "h": "20:00",
+       "dom": "xxxxx",
+       "ext": "PDFVB 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "07",
+       "code": "APAA032",
+       "d": "17/12/26",
+       "h": "20:00",
+       "dom": "PGVB 1",
+       "ext": "ETOILE SPORTIVE DE VILLENEUVE",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "OMNISPORTS GRASSE"
+      },
+      {
+       "j": "07",
+       "code": "APAA033",
+       "d": "18/11/26",
+       "h": "20:30",
+       "dom": "US CAGNES 1",
+       "ext": "COV 1",
+       "sd": "1",
+       "se": "3",
+       "sets": "18:25, 16:25, 25:23, 16:25",
+       "salle": ""
+      },
+      {
+       "j": "07",
+       "code": "APAA034",
+       "d": "17/12/26",
+       "h": "19:45",
+       "dom": "AS CANNES VOLLEY-BALL",
+       "ext": "BIOT VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "COTEAUX"
+      },
+      {
+       "j": "07",
+       "code": "APAA035",
+       "d": "17/12/26",
+       "h": "20:00",
+       "dom": "ASLM 1",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "JACQUELINE DE ROMILLY"
+      },
+      {
+       "j": "08",
+       "code": "APAA036",
+       "d": "05/01/27",
+       "h": "20:00",
+       "dom": "xxxxx",
+       "ext": "ASLM 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "08",
+       "code": "APAA037",
+       "d": "04/01/27",
+       "h": "20:30",
+       "dom": "MANDELIEU LA NAPOULE V.B.",
+       "ext": "AS CANNES VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "MIMOSAS"
+      },
+      {
+       "j": "08",
+       "code": "APAA038",
+       "d": "04/01/27",
+       "h": "20:15",
+       "dom": "BIOT VOLLEY-BALL",
+       "ext": "US CAGNES 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GYMNASE EGANAUDE"
+      },
+      {
+       "j": "08",
+       "code": "APAA039",
+       "d": "30/11/26",
+       "h": "20:00",
+       "dom": "COV 1",
+       "ext": "PGVB 1",
+       "sd": "3",
+       "se": "2",
+       "sets": "17:25, 25:17, 23:25, 25:18, 15:13",
+       "salle": ""
+      },
+      {
+       "j": "08",
+       "code": "APAA040",
+       "d": "04/01/27",
+       "h": "20:45",
+       "dom": "ETOILE SPORTIVE DE VILLENEUVE",
+       "ext": "PDFVB 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "GRANELLE"
+      },
+      {
+       "j": "09",
+       "code": "APAA041",
+       "d": "11/01/27",
+       "h": "20:45",
+       "dom": "ETOILE SPORTIVE DE VILLENEUVE",
+       "ext": "xxxxx",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": ""
+      },
+      {
+       "j": "09",
+       "code": "APAA042",
+       "d": "12/01/27",
+       "h": "20:30",
+       "dom": "PDFVB 1",
+       "ext": "COV 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "LÉONARD DE VINCI"
+      },
+      {
+       "j": "09",
+       "code": "APAA043",
+       "d": "14/01/27",
+       "h": "20:00",
+       "dom": "PGVB 1",
+       "ext": "BIOT VOLLEY-BALL",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "OMNISPORTS GRASSE"
+      },
+      {
+       "j": "09",
+       "code": "APAA044",
+       "d": "13/01/27",
+       "h": "20:30",
+       "dom": "US CAGNES 1",
+       "ext": "MANDELIEU LA NAPOULE V.B.",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "JULES VERNE"
+      },
+      {
+       "j": "09",
+       "code": "APAA045",
+       "d": "14/01/27",
+       "h": "19:45",
+       "dom": "AS CANNES VOLLEY-BALL",
+       "ext": "ASLM 1",
+       "sd": "",
+       "se": "",
+       "sets": "",
+       "salle": "COTEAUX"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

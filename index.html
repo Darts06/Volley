@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volley en famille</title>
+<meta name="theme-color" content="#0b3a8c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Volley">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tableau d'affichage de gymnase, direct et lisible au bord du terrain.
+   IDEA: le panneau de score électronique + la feuille de match FFVB.
+   PICTURE: la carte « prochain match » en panneau de score, grands chiffres.
+   COLOUR and TYPE: bleu parquet profond, jaune ballon, rouge défaite / vert victoire ; Barlow Condensed + Barlow.
+   LAYOUT: sélecteur d'équipe, panneau, puis matchs à venir, résultats et classement en colonnes qui s'empilent. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#141d31);--ink:light-dark(#0d1a33,#e9eef8);--mute:light-dark(#5a6680,#93a0bb);--line:light-dark(#dde3ef,#24304a);--court:#0b3a8c;--court2:#072a66;--ball:#ffc81e;--win:#14995a;--lose:#d33a2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(160deg,var(--court),var(--court2));color:#fff;padding:22px 0 0}
+.top h1{font-size:clamp(30px,5vw,44px);text-wrap:balance}
+.top p{margin:4px 0 0;color:#c8d6f5;font-size:14px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rf{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer;flex:none}
+.rf:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.rf.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:420px){.rf span{display:none}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#06142e;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.warn{background:light-dark(#fff4d6,#3a2f10);border:1px solid light-dark(#f0d48a,#6b5520);border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-top:18px;overflow-x:auto}
+.tabs button{flex:none;font:600 15px Barlow,sans-serif;border:0;border-radius:10px 10px 0 0;padding:12px 16px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.1);color:#dfe8fb}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--ball);outline-offset:-3px}
+.tabs small{display:block;font-weight:500;font-size:12px;opacity:.75}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow"><h1>Volley en famille</h1><button id="refresh" class="rf" type="button" aria-label="Actualiser les données"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.7 5.8l1.9-.6A10 10 0 0 0 4 7.1V4H2v7h7V9H5.4A8 8 0 0 1 12 4zm7 11.1h-3.4A8 8 0 0 1 4.3 14.2l-1.9.6A10 10 0 0 0 20 16.9V20h2v-7h-7v2.1z"/></svg><span>Actualiser</span></button></div>
+    <p id="maj">Chargement des données…</p>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<style>
+.board{background:#06142e;color:#fff;border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:22px;box-shadow:0 14px 34px rgba(6,20,46,.25);position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:26px solid rgba(255,200,30,.08)}
+.board .lab{font:600 13px Barlow,sans-serif;color:var(--ball)}
+.board .when{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(34px,6vw,54px);line-height:1;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.vs .t{font:800 clamp(18px,2.6vw,26px)/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.vs .t.me{color:var(--ball)}
+.vs .t:last-child{text-align:right}
+.vs .x{font:800 22px "Barlow Condensed",sans-serif;color:#7f8db0}
+.where{margin-top:14px;color:#b9c6e3;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;position:relative;z-index:1}
+.stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font:800 clamp(26px,4vw,36px)/1 "Barlow Condensed",sans-serif;color:var(--ball)}
+.stats span{font-size:13px;color:#b9c6e3}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="wrap" id="app"><div class="board"><div class="lab">Chargement…</div></div></main>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:26px 0 30px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:26px;margin-bottom:10px}
+.full{grid-column:1/-1}
+.m{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.m:first-of-type{border-top:0}
+.d{font:800 20px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.d small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:3px;white-space:nowrap}
+.opp{font-weight:600;line-height:1.25}
+.opp small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-right:6px;background:var(--line);color:var(--mute);white-space:nowrap}
+.tag.dom{background:rgba(11,58,140,.12);color:light-dark(#0b3a8c,#9dbbff)}
+.res{text-align:right;white-space:nowrap}
+.sc{font:800 26px/1 "Barlow Condensed",sans-serif;padding:4px 10px;border-radius:8px;color:#fff;display:inline-block}
+.W{background:var(--win)}.L{background:var(--lose)}.N{background:var(--mute)}
+.sets{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.sets i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;border-radius:5px;padding:1px 6px;border:1px solid var(--line)}
+.sets i.w{border-color:var(--win);color:var(--win)}
+.empty{color:var(--mute);padding:8px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
+tr.me td{background:rgba(255,200,30,.18);font-weight:700}
+.scroll{overflow-x:auto}
+.src{font-size:14px;color:var(--mute);margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}
+.team-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-top:4px}
+.team-h .lab{color:var(--ball)}
+foot{display:block}
+footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
+</style>
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0}
+.chips button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.ct{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-right:6px;white-space:nowrap;color:#fff}
+.c-reg{background:#0b3a8c}.c-dep{background:#2f7d6d}.c-cdf{background:#b4232c}.c-chal{background:#c76a00}.c-qual{background:#6b5aa6}.c-loi{background:#475569}
+.grp{margin-top:18px}
+.grp h3{font-size:20px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.grp p{margin:4px 0 8px;color:var(--mute);font-size:14px}
+.sumc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:20px;position:relative;z-index:1}
+.sumc div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.sumc b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--ball)}
+.sumc span{font-size:13px;color:#b9c6e3;display:block}
+</style>
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0}
+.chips button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.ct{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-right:6px;white-space:nowrap;color:#fff}
+.c-reg{background:#0b3a8c}.c-dep{background:#2f7d6d}.c-cdf{background:#b4232c}.c-chal{background:#c76a00}.c-qual{background:#6b5aa6}.c-loi{background:#475569}
+.grp{margin-top:18px}
+.grp h3{font-size:20px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.grp p{margin:4px 0 8px;color:var(--mute);font-size:14px}
+.sumc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:20px;position:relative;z-index:1}
+.sumc div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.sumc b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--ball)}
+.sumc span{font-size:13px;color:#b9c6e3;display:block}
+</style>
+<footer class="wrap" id="foot"></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
