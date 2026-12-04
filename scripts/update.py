@@ -234,6 +234,11 @@ def main():
         "perso_errors": perso_errors,
     }
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        import calendriers
+        print("Calendriers :", ", ".join(calendriers.build(ROOT, data)))
+    except Exception as e:  # noqa: BLE001
+        print("  ! calendriers :", e)
     print(f"{len(comps)} compétitions, {len(errors)} erreur(s), changement : {content_changed}")
     for e in errors + perso_errors:
         print("  !", e)
