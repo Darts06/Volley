@@ -1,5 +1,5 @@
 {
-const VERSION="1.4";
+const VERSION="1.5";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -148,8 +148,8 @@ function viewDarts(){
   const next=up[0];
   const now=next&&next.dt<=today;
   const brd=next?`<div class="lab">${now?"En cours":"Prochain tournoi"}</div>
-    <div class="when">${esc(dRange(next))}</div>
-    <div class="vs" style="grid-template-columns:minmax(0,1fr)"><div class="t me">${esc(next.nom)}</div></div>
+    <div class="when">${esc(next.nom)}</div>
+    <div class="t me">${esc(dRange(next))}</div>
     <div class="where">${next.lieu?esc(next.lieu):""}${hRange(next)?(next.lieu?" · ":"")+esc(hRange(next)):""}${next.infos?" · "+esc(next.infos):""}</div>`
     :`<div class="lab">Darts</div><div class="when">Aucun tournoi prévu</div><div class="where">${gestion?"Ajoutez un open ou un tournoi avec le bouton ci-dessous.":"Les prochains opens et tournois apparaîtront ici."}</div>`;
   const errs=gestion&&DATA.darts_errors&&DATA.darts_errors.length?`<div class="warn">Fiches ignorées car incomplètes : ${esc(DATA.darts_errors.join(" ; "))}</div>`:"";
