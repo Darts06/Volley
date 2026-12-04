@@ -1,5 +1,5 @@
 {
-const VERSION="1.3";
+const VERSION="1.4";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
