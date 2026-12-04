@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-04T19:55+01:00",
- "updated": "2026-12-04T19:55+01:00",
+ "checked": "2026-12-04T20:05+01:00",
+ "updated": "2026-12-04T20:05+01:00",
  "errors": [],
  "teams": [
   {
@@ -576,7 +576,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "MARIE MAURON, FAYENCE"
+       "salle": "MARIE MAURON FAYENCE"
       },
       {
        "j": "05",
@@ -600,7 +600,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "GYMNASE DES BOUILLIDES"
       },
       {
        "j": "05",
@@ -624,7 +624,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "MIMOSAS"
       },
       {
        "j": "06",
@@ -648,7 +648,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "GYMNASE CARNOT"
       },
       {
        "j": "06",
@@ -660,7 +660,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "GYMNASE ROGER DUHALDE"
       },
       {
        "j": "06",
@@ -672,7 +672,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "MAILLAN"
       },
       {
        "j": "07",
@@ -696,7 +696,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "LEONARD DE VINCI"
       },
       {
        "j": "07",
@@ -708,7 +708,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "GYMNASE DES BOUILLIDES"
       },
       {
        "j": "07",
@@ -720,7 +720,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": ""
+       "salle": "MAILLAN"
       }
      ]
     }
@@ -785,7 +785,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "GYMNASE DE LA ROSE, FUVEAU"
+       "salle": "GYMNASE DE LA ROSE FUVEAU"
       },
       {
        "j": "03",
@@ -797,7 +797,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "GYMNASE DE LA ROSE, FUVEAU"
+       "salle": "GYMNASE DE LA ROSE FUVEAU"
       },
       {
        "j": "03",
@@ -809,7 +809,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "GYMNASE DE LA ROSE, FUVEAU"
+       "salle": "GYMNASE DE LA ROSE FUVEAU"
       }
      ]
     },
@@ -1071,7 +1071,7 @@
    "couleur": "#6b5aa6",
    "groups": [
     {
-     "label": "Plateau du 11 octobre",
+     "label": "Plateau",
      "lab": "Plateau",
      "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=Q5F&calend=COMPLET",
      "todo": false,
@@ -1671,7 +1671,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "LÉONARD DE VINCI"
+       "salle": "LEONARD DE VINCI"
       },
       {
        "j": "07",
@@ -1815,7 +1815,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "LÉONARD DE VINCI"
+       "salle": "LEONARD DE VINCI"
       },
       {
        "j": "09",
