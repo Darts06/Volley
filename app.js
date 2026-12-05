@@ -1,5 +1,5 @@
 {
-const VERSION="2.0";
+const VERSION="1.9";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -212,33 +212,6 @@ function onPersoSubmit(f){
   res.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-/* ---------- Rappels (abonnement agenda) ---------- */
-function viewRappels(){
-  const base=new URL("calendriers/",location.href.split("#")[0]).href;
-  const cals=[["tout","Tout","Tous les matchs et l'agenda de Steph"],...TEAMS.map(t=>[t.id,t.court,t.categorie]),["steph","Steph","Tournois de darts et astreintes"]];
-  const card=([id,n,sub])=>{
-    const https=base+id+".ics", webcal=https.replace(/^https?:/,"webcal:");
-    const google="https://calendar.google.com/calendar/render?cid="+encodeURIComponent(webcal);
-    return `<div class="cal"><div><b>${esc(n)}</b><small>${esc(sub)}</small></div>
-      <div class="calbtns"><a class="btn primary" href="${esc(google)}" target="_blank" rel="noopener">Google Agenda</a><a class="btn" href="${esc(webcal)}">iPhone</a><button type="button" class="btn" data-copy="${esc(https)}">Copier le lien</button></div></div>`;
-  };
-  return `<div class="board"><div class="lab">Rappels</div><div class="when">Une alerte 1 h avant</div>
-    <div class="where">Ajoutez un calendrier à l'agenda de votre téléphone : matchs, plateaux, tournois et astreintes y apparaissent et se mettent à jour tout seuls.</div></div>
-  <div class="grid">
-    <section class="panel full"><h2>Choisir un calendrier</h2>${cals.map(card).join("")}</section>
-    <section class="panel"><h2>Android · Google Agenda</h2>
-      <ol class="steps"><li>Touchez <b>Google Agenda</b> sur le calendrier voulu, puis <b>Ajouter</b>.</li>
-      <li>Dans l'application Google Agenda : <b>Paramètres</b> → le calendrier ajouté → <b>Notifications par défaut</b> → <b>1 heure avant</b>. Google n'applique pas les alertes des calendriers ajoutés par lien : ce réglage est nécessaire, une seule fois.</li>
-      <li>Si le calendrier n'apparaît pas sur le téléphone : Paramètres → le calendrier → activez <b>Synchroniser</b>.</li></ol>
-      <p class="note">Google met à jour ces calendriers quelques fois par jour seulement : un changement d'horaire de dernière minute peut arriver avec quelques heures de retard. L'application, elle, reste à jour.</p></section>
-    <section class="panel"><h2>iPhone · Calendrier</h2>
-      <ol class="steps"><li>Touchez <b>iPhone</b> sur le calendrier voulu, puis <b>S'abonner</b>.</li>
-      <li>Avant de valider, désactivez <b>Supprimer les alertes</b> pour garder l'alerte 1 h avant.</li>
-      <li>Pour des mises à jour plus fréquentes : Réglages → Calendrier → Comptes → Récupérer les données → <b>Toutes les heures</b>.</li></ol>
-      <p class="note">Si le bouton ne fait rien : Réglages → Calendrier → Comptes → Ajouter un compte → Autre → Ajouter un calendrier avec abonnement, puis collez le lien copié.</p></section>
-  </div>`;
-}
-
 const tabs=document.getElementById("tabs"), app=document.getElementById("app"), maj=document.getElementById("maj");
 function views(){return [{id:"agenda",label:"Agenda",sub:"Toutes les équipes"},...TEAMS.map(t=>({id:t.id,label:t.court,sub:t.categorie})),{id:"steph",label:"Steph",sub:"Tournois et astreintes"}]}
 function ago(iso){
@@ -255,10 +228,10 @@ function status(){
 function render(){
   if(!DATA)return;
   today=new Date();today.setHours(0,0,0,0);
-  const V=views();let id=(location.hash||"").slice(1);if(id==="darts")id="steph";const rap=id==="rappels";const v=rap?{id:"rappels"}:(V.find(x=>x.id===id)||V[0]);
+  const V=views();let id=(location.hash||"").slice(1);if(id==="darts")id="steph";const v=V.find(x=>x.id===id)||V[0];
   tabs.innerHTML=V.map(x=>`<button role="tab" type="button" id="tab-${esc(x.id)}" aria-selected="${x===v}" data-id="${esc(x.id)}">${esc(x.label)}<small>${esc(x.sub)}</small></button>`).join("");
   const warn=DATA.errors&&DATA.errors.length?`<div class="warn">Certaines pages FFVB n'ont pas pu être relues lors de la dernière vérification : les données affichées pour ${esc(DATA.errors.map(e=>e.split(" : ")[0]).join(", "))} sont peut-être anciennes.</div>`:"";
-  app.innerHTML=rap?viewRappels():(v.id==="steph"?viewPerso():warn+(v.id==="agenda"?viewAgenda():viewTeam(TEAMS.find(t=>t.id===v.id))));
+  app.innerHTML=(v.id==="steph"?viewPerso():warn+(v.id==="agenda"?viewAgenda():viewTeam(TEAMS.find(t=>t.id===v.id))));
   status();
 }
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(location.hash==="#"+b.dataset.id)render();else location.hash=b.dataset.id;});
@@ -266,7 +239,6 @@ app.addEventListener("click",e=>{const b=e.target.closest("#chips button");if(!b
 app.addEventListener("click",e=>{
   if(e.target.id==="gtoggle"){gestion=!gestion;try{localStorage.setItem("volley-gestion",gestion?"1":"0")}catch(_){}render();if(gestion)document.getElementById("dform-panel")?.scrollIntoView({behavior:"smooth"});return}
   const pc=e.target.closest("#pchips button");if(pc){pfilt=pc.dataset.k;render();return}
-  const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>say("Lien copié."),()=>say("Copie impossible : "+cp.dataset.copy));return}
   if(e.target.id==="dcopy"){const t=document.getElementById("djson").textContent;navigator.clipboard?.writeText(t).then(()=>say("Fiche copiée."),()=>say("Copie impossible : sélectionnez le texte à la main."));}
 });
 app.addEventListener("submit",e=>{if(e.target.id==="dform"){e.preventDefault();onPersoSubmit(e.target)}});
@@ -293,7 +265,6 @@ async function load(manual){
   }finally{btn.classList.remove("busy");btn.disabled=false}
 }
 document.getElementById("refresh").addEventListener("click",()=>load(true));
-document.getElementById("bell").addEventListener("click",()=>{location.hash="rappels";scrollTo(0,0)});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&DATA){load(false)}});
 setInterval(status,60000);
 document.getElementById("foot").innerHTML=`Données lues automatiquement sur le site de gestion sportive de la FFVB, toutes les heures de 10h à 23h le week-end, et à 8h, 13h et 23h en semaine. Les scores et horaires peuvent changer : la page FFVB fait foi. « F » = forfait ou pénalité. Coupe et Challenge de France se jouent en plateaux de 3 équipes, en 2 sets gagnants.<br><span class="copy">Version ${VERSION} · © 2026 - Steph D</span>`;

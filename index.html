@@ -51,7 +51,7 @@ a{color:inherit}
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="toprow"><h1>Sport en famille</h1><div class="topbtns"><button id="bell" class="rf" type="button" aria-label="Rappels 1 h avant dans votre agenda"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg><span>Rappels</span></button><button id="refresh" class="rf" type="button" aria-label="Actualiser les données"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.7 5.8l1.9-.6A10 10 0 0 0 4 7.1V4H2v7h7V9H5.4A8 8 0 0 1 12 4zm7 11.1h-3.4A8 8 0 0 1 4.3 14.2l-1.9.6A10 10 0 0 0 20 16.9V20h2v-7h-7v2.1z"/></svg><span>Actualiser</span></button></div></div>
+    <div class="toprow"><h1>Sport en famille</h1><button id="refresh" class="rf" type="button" aria-label="Actualiser les données"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.7 5.8l1.9-.6A10 10 0 0 0 4 7.1V4H2v7h7V9H5.4A8 8 0 0 1 12 4zm7 11.1h-3.4A8 8 0 0 1 4.3 14.2l-1.9.6A10 10 0 0 0 20 16.9V20h2v-7h-7v2.1z"/></svg><span>Actualiser</span></button></div>
     <p id="maj">Chargement des données…</p>
     <nav class="tabs" role="tablist" id="tabs"></nav>
   </div>
@@ -159,16 +159,8 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 .btn.primary{background:var(--court);color:#fff;border-color:var(--court);cursor:pointer;font:600 15px Barlow,sans-serif}
 .dres{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.dres pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:13px}
 </style>
-<style>
-.topbtns{display:flex;gap:8px;flex:none}
-.cal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 0;border-top:1px solid var(--line)}.cal:first-of-type{border-top:0}
-.cal small{display:block;color:var(--mute);font-size:13px}.calbtns{display:flex;flex-wrap:wrap;gap:8px}
-.calbtns .btn{min-height:40px;font:600 14px Barlow,sans-serif;cursor:pointer;color:var(--ink)}.calbtns .btn.primary{color:#fff}
-.steps{padding-left:20px;margin:0}.steps li{margin:0 0 8px}.note{font-size:14px;color:var(--mute);margin:8px 0 0}
-@media(max-width:420px){.topbtns .rf{padding:0 12px}}
-</style>
 <footer class="wrap" id="foot"></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=2.0"></script>
+<script src="app.js?v=1.9b"></script>
 </body>
 </html>
