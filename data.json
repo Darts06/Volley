@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-05T15:07+01:00",
- "updated": "2026-12-05T14:00+01:00",
+ "checked": "2026-12-05T16:46+01:00",
+ "updated": "2026-12-05T16:46+01:00",
  "errors": [],
  "teams": [
   {
@@ -209,13 +209,13 @@
        "j": "03",
        "code": "MFA009",
        "d": "12/12/26",
-       "h": "14:00",
+       "h": "11:00",
        "dom": "RACING CLUB DE CANNES",
        "ext": "VIRTUS LE CANNET",
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "GYMNASE CAPRON"
+       "salle": "GYMNASE CARNOT"
       },
       {
        "j": "04",
@@ -227,7 +227,7 @@
        "sd": "",
        "se": "",
        "sets": "",
-       "salle": "GYMNASE CAPRON"
+       "salle": "GYMNASE CARNOT"
       },
       {
        "j": "04",
