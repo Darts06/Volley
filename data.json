@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-06T13:57+01:00",
- "updated": "2026-12-06T12:50+01:00",
+ "checked": "2026-12-06T15:02+01:00",
+ "updated": "2026-12-06T15:02+01:00",
  "errors": [],
  "teams": [
   {
@@ -742,14 +742,25 @@
      "st": [
       [
        "DRAGUIGNAN UNION CLUB VAR VB",
+       4,
        2,
+       2,
+       0,
+       4,
+       1,
+       113,
+       87
+      ],
+      [
+       "RACING CLUB DE CANNES",
        1,
        1,
        0,
+       1,
+       1,
        2,
-       0,
-       50,
-       35
+       52,
+       63
       ],
       [
        "MARSEILLE VOLLEY 13",
@@ -761,17 +772,6 @@
        2,
        35,
        50
-      ],
-      [
-       "RACING CLUB DE CANNES",
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
       ]
      ],
      "m": [
@@ -794,10 +794,10 @@
        "h": "",
        "dom": "DRAGUIGNAN UNION CLUB VAR VB",
        "ext": "RACING CLUB DE CANNES",
-       "sd": "",
-       "se": "",
-       "sets": "",
-       "salle": "GYMNASE DE LA ROSE FUVEAU"
+       "sd": "2",
+       "se": "1",
+       "sets": "23:25, 25:17, 15:10",
+       "salle": ""
       },
       {
        "j": "03",
