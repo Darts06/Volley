@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-06T11:54+01:00",
- "updated": "2026-12-05T19:51+01:00",
+ "checked": "2026-12-06T12:50+01:00",
+ "updated": "2026-12-06T12:50+01:00",
  "errors": [],
  "teams": [
   {
@@ -738,29 +738,29 @@
      "label": "Tour 3 · poule NFS",
      "lab": "Tour",
      "url": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=NFX&tour=03",
-     "todo": true,
+     "todo": false,
      "st": [
       [
-       "MARSEILLE VOLLEY 13",
+       "DRAGUIGNAN UNION CLUB VAR VB",
+       2,
+       1,
+       1,
        0,
+       2,
        0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
+       50,
+       35
       ],
       [
-       "DRAGUIGNAN UNION CLUB VAR VB",
+       "MARSEILLE VOLLEY 13",
+       1,
+       1,
        0,
+       1,
        0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
+       2,
+       35,
+       50
       ],
       [
        "RACING CLUB DE CANNES",
@@ -782,10 +782,10 @@
        "h": "11:00",
        "dom": "MARSEILLE VOLLEY 13",
        "ext": "DRAGUIGNAN UNION CLUB VAR VB",
-       "sd": "",
-       "se": "",
-       "sets": "",
-       "salle": "GYMNASE DE LA ROSE FUVEAU"
+       "sd": "0",
+       "se": "2",
+       "sets": "14:25, 21:25",
+       "salle": ""
       },
       {
        "j": "03",
