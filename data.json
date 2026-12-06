@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-06T15:02+01:00",
- "updated": "2026-12-06T15:02+01:00",
+ "checked": "2026-12-06T15:50+01:00",
+ "updated": "2026-12-06T15:50+01:00",
  "errors": [],
  "teams": [
   {
@@ -753,25 +753,25 @@
       ],
       [
        "RACING CLUB DE CANNES",
-       1,
-       1,
-       0,
-       1,
-       1,
+       3,
        2,
-       52,
-       63
+       1,
+       1,
+       3,
+       3,
+       110,
+       112
       ],
       [
        "MARSEILLE VOLLEY 13",
-       1,
-       1,
-       0,
-       1,
+       2,
+       2,
        0,
        2,
-       35,
-       50
+       1,
+       4,
+       84,
+       108
       ]
      ],
      "m": [
@@ -806,10 +806,10 @@
        "h": "",
        "dom": "MARSEILLE VOLLEY 13",
        "ext": "RACING CLUB DE CANNES",
-       "sd": "",
-       "se": "",
-       "sets": "",
-       "salle": "GYMNASE DE LA ROSE FUVEAU"
+       "sd": "1",
+       "se": "2",
+       "sets": "13:25, 25:18, 11:15",
+       "salle": ""
       }
      ]
     },
