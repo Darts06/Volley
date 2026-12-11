@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-11T14:32+01:00",
- "updated": "2026-12-08T23:58+01:00",
+ "checked": "2026-12-11T18:14+01:00",
+ "updated": "2026-12-11T18:14+01:00",
  "errors": [],
  "teams": [
   {
@@ -1870,6 +1870,18 @@
    "fin": "2026-12-05",
    "heure_debut": "20:00",
    "heure_fin": "23:59",
+   "infos": ""
+  },
+  {
+   "file": "2026-12-19-darts-vojvodarts.json",
+   "dir": "steph",
+   "type": "darts",
+   "nom": "VojvoDarts",
+   "lieu": "À la fût",
+   "debut": "2026-12-19",
+   "fin": "2026-12-19",
+   "heure_debut": "09:30",
+   "heure_fin": "17:30",
    "infos": ""
   },
   {
