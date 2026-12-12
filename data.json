@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-12T22:17+01:00",
- "updated": "2026-12-12T22:17+01:00",
+ "checked": "2026-12-12T22:21+01:00",
+ "updated": "2026-12-12T22:21+01:00",
  "errors": [],
  "teams": [
   {
@@ -1941,7 +1941,5 @@
  ],
  "perso_errors": [],
  "clemence": [],
- "clemence_errors": [
-  "clemence/2026-12-14-liste-5-feq7.json : Invalid control character at: line 7 column 23 (char 125)"
- ]
+ "clemence_errors": []
 }
