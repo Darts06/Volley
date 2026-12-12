@@ -1,5 +1,5 @@
 {
-const VERSION="2.2";
+const VERSION="2.3";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -189,14 +189,42 @@ function panierLink(who,p){
   const sorted=[...p].sort((x,y)=>x.debut.localeCompare(y.debut));
   const rnd=Math.random().toString(36).slice(2,6);
   const file=`${A.dir}/${sorted[0].debut}-${p.length===1?slug(p[0].nom):"liste-"+p.length}-${rnd}.txt`;
-  return {file,json,url:`https://github.com/${repo()}/new/main?filename=${file}&value=SEF1.${b64url(json)}`};
+  const pretty=JSON.stringify(p.length===1?p[0]:p,null,2)+"\n";
+  const msg=p.length===1?`${A.label} : ${p[0].nom}`:`${A.label} : ${p.length} événements`;
+  return {file:file.replace(/\.txt$/,".json"),json:pretty,url:`https://github.com/${repo()}/new/main?filename=${encodeURIComponent(file.replace(/\.txt$/,".json"))}&value=${encodeURIComponent(pretty)}&message=${encodeURIComponent(msg)}`};
 }
+/* Lien envoyé par message : il ouvre l'application (pas GitHub). Seulement lettres, chiffres, - et _ après « ?ajout= ».
+   La charge commence par le nombre d'événements pour détecter un lien coupé. */
+const appBase=()=>location.href.split(/[?#]/)[0];
+function importLink(who,p){return `${appBase()}?ajout=${b64url(JSON.stringify({w:who,n:p.length,e:p}))}`}
+function decodeImport(s){
+  const b=s.replace(/[^A-Za-z0-9_-]/g,"").replace(/-/g,"+").replace(/_/g,"/");
+  const bin=atob(b+"=".repeat((4-b.length%4)%4));
+  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+  if(!o||!AGENDAS[o.w]||!Array.isArray(o.e)||o.e.length!==o.n||!o.e.every(x=>x&&x.nom&&/^\d{4}-\d{2}-\d{2}$/.test(x.debut))) throw new Error("incomplet");
+  return o;
+}
+let pendingImport=null;
+try{const q=new URLSearchParams(location.search).get("ajout");if(q!==null){try{pendingImport=decodeImport(q)}catch(e){pendingImport={error:true}}}}catch(e){}
+function closeImport(){pendingImport=null;try{history.replaceState(null,"",appBase()+"#"+(AGENDAS.clemence?"clemence":""))}catch(e){}render()}
+function viewImport(){
+  const back=`<p class="calbtns"><button type="button" class="btn" id="impclose">Retour à l'application</button></p>`;
+  if(pendingImport.error) return `<div class="board"><div class="lab">Événements reçus</div><div class="when">Lien incomplet</div><div class="where">Le lien a été coupé en chemin. Demande à l'expéditeur de renvoyer sa liste : dans son onglet, « Le remettre dans ma liste » puis « Envoyer à Steph ».</div></div>${back}`;
+  const {w,e:p}=pendingImport, A=AGENDAS[w], L=panierLink(w,p);
+  const rows=[...p].sort((x,y)=>x.debut.localeCompare(y.debut)).map(e=>rowPerso({...e,who:w,type:typeOf(e,w),dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)},false)).join("");
+  return `<div class="board"><div class="lab">Événements reçus · ${esc(A.label)}</div><div class="when">${p.length} événement${p.length>1?"s":""} à ajouter</div>
+    <div class="where">Vérifiez la liste, puis touchez « Enregistrer sur GitHub » et validez avec « Commit changes ».</div></div>
+  <div class="grid"><section class="panel full"><h2>À ajouter</h2>${rows}
+    <p class="calbtns" style="margin-top:14px"><a class="btn primary" href="${esc(L.url)}" target="_blank" rel="noopener" id="impgo">Enregistrer sur GitHub</a><button type="button" class="btn" id="impclose">Retour à l'application</button></p>
+    <p class="note">Sur GitHub : bouton vert « Commit changes… », puis de nouveau « Commit changes ». Les événements apparaissent une à deux minutes plus tard ; touchez alors Actualiser.</p></section></div>`;
+}
+
 function panierText(who,p){
-  const A=AGENDAS[who], L=panierLink(who,p);
+  const A=AGENDAS[who];
   const lines=[p.length===1?`📅 Nouvel événement pour ${A.label}`:`📅 ${p.length} nouveaux événements pour ${A.label}`,""];
   [...p].sort((x,y)=>x.debut.localeCompare(y.debut)).forEach((e,i)=>{const ev={...e,dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)};
     lines.push(`${p.length>1?(i+1)+". ":""}${e.nom}`,`   ${whenText(ev)}${e.lieu?" · "+e.lieu:""}${e.infos?" · "+e.infos:""}`)});
-  lines.push("",`Pour ${p.length===1?"l'ajouter":"les ajouter tous d'un coup"} à l'appli Sport en famille, ouvre ce lien puis « Commit changes » :`,L.url);
+  lines.push("",`Pour ${p.length===1?"l'ajouter":"les ajouter tous d'un coup"} à l'appli Sport en famille, ouvre ce lien :`,importLink(who,p));
   return lines.join("\n");
 }
 function panierHtml(who){
@@ -299,12 +327,13 @@ function render(){
   const V=views();let id=(location.hash||"").slice(1);if(id==="darts")id="steph";const v=V.find(x=>x.id===id)||V[0];
   tabs.innerHTML=V.map(x=>`<button role="tab" type="button" id="tab-${esc(x.id)}" aria-selected="${x===v}" data-id="${esc(x.id)}">${esc(x.label)}<small>${esc(x.sub)}</small></button>`).join("");
   const warn=DATA.errors&&DATA.errors.length?`<div class="warn">Certaines pages FFVB n'ont pas pu être relues lors de la dernière vérification : les données affichées pour ${esc(DATA.errors.map(e=>e.split(" : ")[0]).join(", "))} sont peut-être anciennes.</div>`:"";
-  app.innerHTML=(AGENDAS[v.id]?viewPerso(v.id):warn+(v.id==="agenda"?viewAgenda():viewTeam(TEAMS.find(t=>t.id===v.id))));
+  app.innerHTML=pendingImport?viewImport():(AGENDAS[v.id]?viewPerso(v.id):warn+(v.id==="agenda"?viewAgenda():viewTeam(TEAMS.find(t=>t.id===v.id))));
   status();
 }
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(location.hash==="#"+b.dataset.id)render();else location.hash=b.dataset.id;});
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(pendingImport){pendingImport=null;try{history.replaceState(null,"",appBase()+"#"+b.dataset.id)}catch(_){}render();return}if(location.hash==="#"+b.dataset.id)render();else location.hash=b.dataset.id;});
 app.addEventListener("click",e=>{const b=e.target.closest("#chips button");if(!b)return;filt[(location.hash||"#agenda").slice(1)]=b.dataset.k;render();});
 app.addEventListener("click",e=>{
+  if(e.target.id==="impclose"){closeImport();return}
   if(e.target.id==="gtoggle"){gestion=!gestion;try{localStorage.setItem("volley-gestion",gestion?"1":"0")}catch(_){}render();if(gestion)document.getElementById("dform-panel")?.scrollIntoView({behavior:"smooth"});return}
   const pc=e.target.closest("#pchips button");if(pc){pfilt=pc.dataset.k;render();return}
   const curWho=(location.hash||"").slice(1);
