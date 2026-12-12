@@ -1,0 +1,32 @@
+[
+  {
+    "nom": "Stage",
+    "lieu": "Ch Cannes",
+    "debut": "2026-12-14",
+    "fin": "2026-12-14",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "lieu": "Ch Cannes",
+    "debut": "2026-12-16",
+    "fin": "2026-12-16",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "lieu": "Ch Cannes",
+    "debut": "2026-12-19",
+    "fin": "2026-12-19",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Disney",
+    "debut": "2027-02-23",
+    "fin": "2027-02-25",
+    "infos": "Trajet en train"
+  }
+]
