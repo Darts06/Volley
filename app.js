@@ -1,5 +1,5 @@
 {
-const VERSION="2.1";
+const VERSION="2.2";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -180,14 +180,16 @@ function formHtml(who){
 const panierKey=who=>"volley-panier-"+who;
 function getPanier(who){try{return JSON.parse(localStorage.getItem(panierKey(who))||"[]")}catch(e){return []}}
 function setPanier(who,p){try{localStorage.setItem(panierKey(who),JSON.stringify(p))}catch(e){}}
+const b64url=s=>{const b=new TextEncoder().encode(s);let bin="";b.forEach(c=>bin+=String.fromCharCode(c));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 function panierLink(who,p){
+  /* Lien « incassable » : la fiche est encodée en base64 (lettres, chiffres, - et _ seulement),
+     pour qu'aucune application de messagerie ne coupe le lien. update.py la décode. */
   const A=AGENDAS[who];
-  const json=JSON.stringify(p.length===1?p[0]:p,null,2)+"\n";
+  const json=JSON.stringify(p.length===1?p[0]:p);
   const sorted=[...p].sort((x,y)=>x.debut.localeCompare(y.debut));
   const rnd=Math.random().toString(36).slice(2,6);
-  const file=p.length===1?`${A.dir}/${p[0].debut}-${slug(p[0].nom)}.json`:`${A.dir}/${sorted[0].debut}-liste-${p.length}-${rnd}.json`;
-  const msg=p.length===1?`${A.label} : ${p[0].nom}`:`${A.label} : ${p.length} événements`;
-  return {file,json,url:`https://github.com/${repo()}/new/main?filename=${encodeURIComponent(file)}&value=${encodeURIComponent(json)}&message=${encodeURIComponent(msg)}`};
+  const file=`${A.dir}/${sorted[0].debut}-${p.length===1?slug(p[0].nom):"liste-"+p.length}-${rnd}.txt`;
+  return {file,json,url:`https://github.com/${repo()}/new/main?filename=${file}&value=SEF1.${b64url(json)}`};
 }
 function panierText(who,p){
   const A=AGENDAS[who], L=panierLink(who,p);
@@ -199,7 +201,8 @@ function panierText(who,p){
 }
 function panierHtml(who){
   const p=getPanier(who);
-  if(!p.length) return "";
+  if(!p.length){let last=[];try{last=JSON.parse(localStorage.getItem("volley-dernier-"+who)||"[]")}catch(e){}
+    return last.length?`<p class="note">Dernier envoi : ${last.length} événement${last.length>1?"s":""}. <button type="button" class="linkbtn" id="drestore">Le remettre dans ma liste</button> (pour le renvoyer si Steph ne l'a pas reçu).</p>`:"";}
   const rows=p.map((e,i)=>{const ev={...e,dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)};return `<li><span><b>${esc(e.nom)}</b><small>${esc(whenText(ev))}${e.lieu?" · "+esc(e.lieu):""}</small></span><button type="button" class="linkbtn" data-rm="${i}" aria-label="Retirer ${esc(e.nom)}">Retirer</button></li>`}).join("");
   const L=panierLink(who,p);
   return `<div class="panier" id="panier"><h3>Ma liste à envoyer (${p.length})</h3><ul>${rows}</ul>
@@ -308,9 +311,10 @@ app.addEventListener("click",e=>{
   if(AGENDAS[curWho]&&!AGENDAS[curWho].typed){
     const p=getPanier(curWho);
     const rm=e.target.closest("[data-rm]");if(rm){p.splice(+rm.dataset.rm,1);setPanier(curWho,p);render();return}
+    if(e.target.id==="drestore"){try{setPanier(curWho,JSON.parse(localStorage.getItem("volley-dernier-"+curWho)||"[]"))}catch(_){}render();return}
     if(e.target.id==="dclear"){setPanier(curWho,[]);render();say("Liste vidée.");return}
     if(e.target.id==="dshare"&&p.length){const text=panierText(curWho,p);
-      if(navigator.share){navigator.share({title:"Événements pour "+AGENDAS[curWho].label,text}).then(()=>{setPanier(curWho,[]);render();say("Liste envoyée à Steph.")}).catch(()=>{})}
+      if(navigator.share){navigator.share({title:"Événements pour "+AGENDAS[curWho].label,text}).then(()=>{try{localStorage.setItem("volley-dernier-"+curWho,JSON.stringify(p))}catch(_){}setPanier(curWho,[]);render();say("Liste envoyée à Steph.")}).catch(()=>{})}
       else{navigator.clipboard?.writeText(text).then(()=>say("Message copié : colle-le dans un message à Steph."),()=>say("Copie impossible."))}return}
     if(e.target.id==="dcopymsg"&&p.length){navigator.clipboard?.writeText(panierText(curWho,p)).then(()=>say("Message copié."),()=>say("Copie impossible."));return}
   }

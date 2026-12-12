@@ -6,6 +6,8 @@ Clémence ajoute un ou plusieurs événements à sa liste dans son onglet, puis 
 
 Un fichier peut contenir un seul événement (objet `{ }`) ou une liste d'événements (`[ {…}, {…} ]`).
 
+Les fiches envoyées par message sont des fichiers `.txt` qui commencent par `SEF1.` suivi du contenu encodé (lettres et chiffres seulement), pour qu'aucune messagerie ne coupe le lien. Le programme de mise à jour les décode automatiquement.
+
 ```json
 {
   "nom": "Gala de danse",

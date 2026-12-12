@@ -6,6 +6,7 @@ Les équipes et compétitions suivies sont décrites dans config.json.
 Si une page ne peut pas être lue, les données précédentes de cette
 compétition sont conservées et l'erreur est notée dans data.json.
 """
+import base64
 import html
 import json
 import re
@@ -166,10 +167,15 @@ def read_perso(dirs=("steph", "darts"), typed=True):
     """Lit un agenda perso : un fichier JSON par événement, ou une liste d'événements dans un même fichier
     (steph/ et darts/ pour Steph, clemence/ pour Clémence)."""
     events, errors = [], []
-    files = [p for d in dirs for p in sorted((ROOT / d).glob("*.json"))]
+    files = [p for d in dirs for p in sorted(list((ROOT / d).glob("*.json")) + list((ROOT / d).glob("*.txt")))]
     for p in files:
         try:
-            raw = json.loads(p.read_text(encoding="utf-8"))
+            txt = p.read_text(encoding="utf-8").strip()
+            if txt.startswith("SEF1."):
+                # Fiche encodée (lien envoyé par message) : base64 « url » d'un JSON
+                b64 = re.sub(r"[^A-Za-z0-9_-]", "", txt[5:])
+                txt = base64.urlsafe_b64decode(b64 + "=" * (-len(b64) % 4)).decode("utf-8")
+            raw = json.loads(txt)
         except Exception as ex:  # noqa: BLE001
             errors.append(f"{p.parent.name}/{p.name} : {ex}")
             continue
