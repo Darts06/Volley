@@ -1,5 +1,5 @@
 {
-const VERSION="2.0";
+const VERSION="2.1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -149,7 +149,8 @@ const repo=()=>DATA.repo||"Darts06/Volley";
 const details=e=>[e.lieu,e.infos].filter(Boolean).map(esc).join(" · ");
 function rowPerso(e,manage){
   const days=nDays(e), dir=e.dir||AGENDAS[e.who].dir;
-  const links=manage?`<div class="dlinks"><a href="https://github.com/${esc(repo())}/edit/main/${esc(dir)}/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Modifier</a><a href="https://github.com/${esc(repo())}/delete/main/${esc(dir)}/${encodeURIComponent(e.file)}" target="_blank" rel="noopener">Supprimer</a></div>`:"";
+  const lot=(e.lot||1)>1, gh=`https://github.com/${esc(repo())}`, f=encodeURIComponent(e.file);
+  const links=manage?`<div class="dlinks"><a href="${gh}/edit/main/${esc(dir)}/${f}" target="_blank" rel="noopener">${lot?"Modifier la liste":"Modifier"}</a><a href="${gh}/delete/main/${esc(dir)}/${f}" target="_blank" rel="noopener">${lot?`Supprimer la liste (${e.lot})`:"Supprimer"}</a></div>${lot?`<small>Envoyé dans une liste de ${e.lot} événements : pour n'en retirer qu'un, « Modifier la liste » et effacez son bloc { }.</small>`:""}`:"";
   return `<div class="m">
     <div class="d">${e.dt.getDate()} ${esc(MOIS[e.dt.getMonth()])}<small>${esc(JOURS[e.dt.getDay()])}${days>1?` · ${days} jours`:""}</small></div>
     <div class="opp"><div class="tags">${ptag(e)}</div><span class="nm">${esc(e.nom)}</span><small>${esc(whenText(e))}</small>${details(e)?`<small>${details(e)}</small>`:""}${links}</div></div>`;
@@ -172,9 +173,39 @@ function formHtml(who){
       <label>Heure de fin <em>(facultatif)</em><input type="time" name="heure_fin"></label>
       <label class="w2">Infos <em>(facultatif)</em><input name="infos" maxlength="200" autocomplete="off"></label>
       <p class="ferr w2" id="ferr" role="alert"></p>
-      <div class="w2"><button class="btn primary" type="submit">${A.typed?"Préparer la fiche":"Préparer le message pour Steph"}</button></div>
+      <div class="w2"><button class="btn primary" type="submit">${A.typed?"Préparer la fiche":"Ajouter à ma liste"}</button></div>
     </form>
     <div id="dres" class="dres" hidden></div>`;
+}
+const panierKey=who=>"volley-panier-"+who;
+function getPanier(who){try{return JSON.parse(localStorage.getItem(panierKey(who))||"[]")}catch(e){return []}}
+function setPanier(who,p){try{localStorage.setItem(panierKey(who),JSON.stringify(p))}catch(e){}}
+function panierLink(who,p){
+  const A=AGENDAS[who];
+  const json=JSON.stringify(p.length===1?p[0]:p,null,2)+"\n";
+  const sorted=[...p].sort((x,y)=>x.debut.localeCompare(y.debut));
+  const rnd=Math.random().toString(36).slice(2,6);
+  const file=p.length===1?`${A.dir}/${p[0].debut}-${slug(p[0].nom)}.json`:`${A.dir}/${sorted[0].debut}-liste-${p.length}-${rnd}.json`;
+  const msg=p.length===1?`${A.label} : ${p[0].nom}`:`${A.label} : ${p.length} événements`;
+  return {file,json,url:`https://github.com/${repo()}/new/main?filename=${encodeURIComponent(file)}&value=${encodeURIComponent(json)}&message=${encodeURIComponent(msg)}`};
+}
+function panierText(who,p){
+  const A=AGENDAS[who], L=panierLink(who,p);
+  const lines=[p.length===1?`📅 Nouvel événement pour ${A.label}`:`📅 ${p.length} nouveaux événements pour ${A.label}`,""];
+  [...p].sort((x,y)=>x.debut.localeCompare(y.debut)).forEach((e,i)=>{const ev={...e,dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)};
+    lines.push(`${p.length>1?(i+1)+". ":""}${e.nom}`,`   ${whenText(ev)}${e.lieu?" · "+e.lieu:""}${e.infos?" · "+e.infos:""}`)});
+  lines.push("",`Pour ${p.length===1?"l'ajouter":"les ajouter tous d'un coup"} à l'appli Sport en famille, ouvre ce lien puis « Commit changes » :`,L.url);
+  return lines.join("\n");
+}
+function panierHtml(who){
+  const p=getPanier(who);
+  if(!p.length) return "";
+  const rows=p.map((e,i)=>{const ev={...e,dt:pd(e.debut),dtEnd:pd(e.fin||e.debut)};return `<li><span><b>${esc(e.nom)}</b><small>${esc(whenText(ev))}${e.lieu?" · "+esc(e.lieu):""}</small></span><button type="button" class="linkbtn" data-rm="${i}" aria-label="Retirer ${esc(e.nom)}">Retirer</button></li>`}).join("");
+  const L=panierLink(who,p);
+  return `<div class="panier" id="panier"><h3>Ma liste à envoyer (${p.length})</h3><ul>${rows}</ul>
+    <p class="calbtns"><button type="button" class="btn primary" id="dshare">Envoyer à Steph</button><a class="btn" href="sms:?&body=${encodeURIComponent(panierText(who,p))}">Par SMS</a><button type="button" class="btn" id="dcopymsg">Copier le message</button><button type="button" class="btn" id="dclear">Vider la liste</button></p>
+    <p class="note">Ajoute tous tes événements à la liste, puis envoie-les en un seul message.${gestion?"":" Steph les ajoutera tous d'un coup."}</p>
+    ${gestion?`<p><a class="btn primary" href="${esc(L.url)}" target="_blank" rel="noopener">Enregistrer la liste sur GitHub</a></p>`:""}</div>`;
 }
 function viewPerso(who="steph"){
   const A=AGENDAS[who];
@@ -195,8 +226,8 @@ function viewPerso(who="steph"){
   const chips=present.length>1?`<div class="chips" id="pchips">${[["","Tout"],...present.map(k=>[k,TYPES[k].nom])].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===(present.includes(pfilt)?pfilt:"")}">${esc(n)}</button>`).join("")}</div>`:"";
   const showForm=A.typed?gestion:true;
   const form=showForm?`<section class="panel full" id="dform-panel"><h2>Ajouter un événement</h2>
-    ${A.typed?"":`<p class="note" style="margin:0 0 12px">Remplis le formulaire puis envoie le message à Steph : il l'ajoutera à l'application. Pour modifier ou supprimer un événement, préviens Steph.</p>`}
-    ${formHtml(who)}</section>`:"";
+    ${A.typed?"":`<p class="note" style="margin:0 0 12px">Ajoute un ou plusieurs événements à ta liste, puis envoie-la à Steph en un seul message : il les ajoutera tous d'un coup. Pour modifier ou supprimer un événement déjà dans l'application, préviens Steph.</p>`}
+    ${formHtml(who)}${A.typed?"":panierHtml(who)}</section>`:"";
   return `${errs}<div class="board">${brd}</div>${chips}
   <div class="grid" style="margin-top:18px">
     <section class="panel"><h2>À venir</h2>${up.length?up.map(e=>rowPerso(e,gestion)).join(""):`<p class="empty">Rien à venir.</p>`}</section>
@@ -224,6 +255,12 @@ function onPersoSubmit(f){
   const file=`${A.dir}/${e.debut}-${A.typed?type+"-":""}${slug(e.nom)}.json`;
   const label=A.typed?TYPES[type].nom:A.label;
   const url=`https://github.com/${repo()}/new/main?filename=${encodeURIComponent(file)}&value=${encodeURIComponent(json)}&message=${encodeURIComponent(label+" : "+e.nom)}`;
+  if(!A.typed){
+    const p=getPanier(who);p.push(out);setPanier(who,p);
+    render();say(`Ajouté à ta liste (${p.length}).`);
+    document.getElementById("panier")?.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
   const ev={...e,dt:pd(e.debut),dtEnd:pd(e.fin)};
   const res=document.getElementById("dres");res.hidden=false;
   const ghBlock=`<p><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Enregistrer sur GitHub</a></p>
@@ -267,8 +304,16 @@ app.addEventListener("click",e=>{const b=e.target.closest("#chips button");if(!b
 app.addEventListener("click",e=>{
   if(e.target.id==="gtoggle"){gestion=!gestion;try{localStorage.setItem("volley-gestion",gestion?"1":"0")}catch(_){}render();if(gestion)document.getElementById("dform-panel")?.scrollIntoView({behavior:"smooth"});return}
   const pc=e.target.closest("#pchips button");if(pc){pfilt=pc.dataset.k;render();return}
-  if(e.target.id==="dshare"&&lastShare){if(navigator.share){navigator.share(lastShare).catch(()=>{})}else{navigator.clipboard?.writeText(lastShare.text).then(()=>say("Message copié : collez-le dans un message à Steph."),()=>say("Copie impossible."))}return}
-  if(e.target.id==="dcopymsg"&&lastShare){navigator.clipboard?.writeText(lastShare.text).then(()=>say("Message copié."),()=>say("Copie impossible."));return}
+  const curWho=(location.hash||"").slice(1);
+  if(AGENDAS[curWho]&&!AGENDAS[curWho].typed){
+    const p=getPanier(curWho);
+    const rm=e.target.closest("[data-rm]");if(rm){p.splice(+rm.dataset.rm,1);setPanier(curWho,p);render();return}
+    if(e.target.id==="dclear"){setPanier(curWho,[]);render();say("Liste vidée.");return}
+    if(e.target.id==="dshare"&&p.length){const text=panierText(curWho,p);
+      if(navigator.share){navigator.share({title:"Événements pour "+AGENDAS[curWho].label,text}).then(()=>{setPanier(curWho,[]);render();say("Liste envoyée à Steph.")}).catch(()=>{})}
+      else{navigator.clipboard?.writeText(text).then(()=>say("Message copié : colle-le dans un message à Steph."),()=>say("Copie impossible."))}return}
+    if(e.target.id==="dcopymsg"&&p.length){navigator.clipboard?.writeText(panierText(curWho,p)).then(()=>say("Message copié."),()=>say("Copie impossible."));return}
+  }
   if(e.target.id==="dcopy"){const t=document.getElementById("djson").textContent;navigator.clipboard?.writeText(t).then(()=>say("Fiche copiée."),()=>say("Copie impossible : sélectionnez le texte à la main."));}
 });
 app.addEventListener("submit",e=>{if(e.target.id==="dform"){e.preventDefault();onPersoSubmit(e.target)}});

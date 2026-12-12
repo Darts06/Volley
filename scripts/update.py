@@ -163,33 +163,43 @@ TYPES = {"darts", "astreinte", "autre"}
 
 
 def read_perso(dirs=("steph", "darts"), typed=True):
-    """Lit un agenda perso : un fichier JSON par événement (steph/ et darts/ pour Steph, clemence/ pour Clémence)."""
+    """Lit un agenda perso : un fichier JSON par événement, ou une liste d'événements dans un même fichier
+    (steph/ et darts/ pour Steph, clemence/ pour Clémence)."""
     events, errors = [], []
     files = [p for d in dirs for p in sorted((ROOT / d).glob("*.json"))]
     for p in files:
         try:
-            e = json.loads(p.read_text(encoding="utf-8"))
-            typ = str(e.get("type", "darts") or "darts").strip().lower() if typed else ""
-            nom, lieu = str(e.get("nom", "")).strip(), str(e.get("lieu", "") or "").strip()
-            debut = str(e.get("debut", "")).strip()
-            fin = str(e.get("fin", "") or debut).strip()
-            hd, hf = str(e.get("heure_debut", "") or "").strip(), str(e.get("heure_fin", "") or "").strip()
-            if typed and typ not in TYPES:
-                raise ValueError(f"type « {typ} » inconnu (darts, astreinte ou autre)")
-            if not nom:
-                raise ValueError("le nom manque")
-            if not DAY.match(debut):
-                raise ValueError("date de début au format AAAA-MM-JJ attendue")
-            if not DAY.match(fin) or fin < debut:
-                raise ValueError("date de fin invalide")
-            for h in (hd, hf):
-                if h and not HOUR.match(h):
-                    raise ValueError(f"heure « {h} » au format HH:MM attendue")
-            events.append({"file": p.name, "dir": p.parent.name, "type": typ, "nom": nom, "lieu": lieu,
-                           "debut": debut, "fin": fin, "heure_debut": hd, "heure_fin": hf,
-                           "infos": str(e.get("infos", "") or "").strip()})
+            raw = json.loads(p.read_text(encoding="utf-8"))
         except Exception as ex:  # noqa: BLE001
             errors.append(f"{p.parent.name}/{p.name} : {ex}")
+            continue
+        items = raw if isinstance(raw, list) else [raw]
+        for n, e in enumerate(items, 1):
+            where = f"{p.parent.name}/{p.name}" + (f" (n° {n})" if len(items) > 1 else "")
+            try:
+                if not isinstance(e, dict):
+                    raise ValueError("fiche illisible")
+                typ = str(e.get("type", "darts") or "darts").strip().lower() if typed else ""
+                nom, lieu = str(e.get("nom", "")).strip(), str(e.get("lieu", "") or "").strip()
+                debut = str(e.get("debut", "")).strip()
+                fin = str(e.get("fin", "") or debut).strip()
+                hd, hf = str(e.get("heure_debut", "") or "").strip(), str(e.get("heure_fin", "") or "").strip()
+                if typed and typ not in TYPES:
+                    raise ValueError(f"type « {typ} » inconnu (darts, astreinte ou autre)")
+                if not nom:
+                    raise ValueError("le nom manque")
+                if not DAY.match(debut):
+                    raise ValueError("date de début au format AAAA-MM-JJ attendue")
+                if not DAY.match(fin) or fin < debut:
+                    raise ValueError("date de fin invalide")
+                for h in (hd, hf):
+                    if h and not HOUR.match(h):
+                        raise ValueError(f"heure « {h} » au format HH:MM attendue")
+                events.append({"file": p.name, "dir": p.parent.name, "lot": len(items), "type": typ, "nom": nom,
+                               "lieu": lieu, "debut": debut, "fin": fin, "heure_debut": hd, "heure_fin": hf,
+                               "infos": str(e.get("infos", "") or "").strip()})
+            except Exception as ex:  # noqa: BLE001
+                errors.append(f"{where} : {ex}")
     events.sort(key=lambda e: (e["debut"], e["heure_debut"], e["nom"]))
     return events, errors
 

@@ -2,7 +2,9 @@
 
 Chaque fichier `.json` de ce dossier est un événement affiché dans l'onglet **Clémence** de l'application.
 
-Clémence remplit le formulaire de son onglet et envoie le message à Steph (WhatsApp, SMS ou e-mail). Le message contient un lien : Steph l'ouvre, puis clique sur **Commit changes**. L'événement apparaît une à deux minutes plus tard.
+Clémence ajoute un ou plusieurs événements à sa liste dans son onglet, puis envoie la liste à Steph en un seul message (WhatsApp, SMS ou e-mail). Le message contient un lien : Steph l'ouvre, puis clique sur **Commit changes**. Tous les événements apparaissent une à deux minutes plus tard.
+
+Un fichier peut contenir un seul événement (objet `{ }`) ou une liste d'événements (`[ {…}, {…} ]`).
 
 ```json
 {
