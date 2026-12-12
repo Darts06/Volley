@@ -47,7 +47,7 @@ a{color:inherit}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs button:focus-visible{outline:3px solid var(--ball);outline-offset:-3px}
 .tabs small{display:block;font-weight:500;font-size:12px;opacity:.75}
-@media(max-width:640px){.tabs{gap:4px;overflow:visible}.tabs button{flex:1 1 0;min-width:0;padding:12px 4px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tabs small{display:none}}
+@media(max-width:640px){.tabs{gap:3px;overflow:visible}.tabs button{flex:1 1 0;min-width:0;padding:12px 2px;font:600 16px "Barlow Condensed",Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tabs small{display:none}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -159,8 +159,11 @@ footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
 .btn.primary{background:var(--court);color:#fff;border-color:var(--court);cursor:pointer;font:600 15px Barlow,sans-serif}
 .dres{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.dres pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:13px}
 </style>
+<style>
+.calbtns{display:flex;flex-wrap:wrap;gap:8px}.calbtns .btn{min-height:44px;font:600 15px Barlow,sans-serif;cursor:pointer;color:var(--ink)}.calbtns .btn.primary{color:#fff}.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+</style>
 <footer class="wrap" id="foot"></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=1.9b"></script>
+<script src="app.js?v=2.0b"></script>
 </body>
 </html>

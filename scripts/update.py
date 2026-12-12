@@ -162,19 +162,19 @@ HOUR = re.compile(r"^\d{1,2}:\d{2}$")
 TYPES = {"darts", "astreinte", "autre"}
 
 
-def read_perso():
-    """Lit l'agenda perso : un fichier JSON par événement dans steph/ (et darts/, ancien dossier)."""
+def read_perso(dirs=("steph", "darts"), typed=True):
+    """Lit un agenda perso : un fichier JSON par événement (steph/ et darts/ pour Steph, clemence/ pour Clémence)."""
     events, errors = [], []
-    files = [p for d in ("steph", "darts") for p in sorted((ROOT / d).glob("*.json"))]
+    files = [p for d in dirs for p in sorted((ROOT / d).glob("*.json"))]
     for p in files:
         try:
             e = json.loads(p.read_text(encoding="utf-8"))
-            typ = str(e.get("type", "darts") or "darts").strip().lower()
+            typ = str(e.get("type", "darts") or "darts").strip().lower() if typed else ""
             nom, lieu = str(e.get("nom", "")).strip(), str(e.get("lieu", "") or "").strip()
             debut = str(e.get("debut", "")).strip()
             fin = str(e.get("fin", "") or debut).strip()
             hd, hf = str(e.get("heure_debut", "") or "").strip(), str(e.get("heure_fin", "") or "").strip()
-            if typ not in TYPES:
+            if typed and typ not in TYPES:
                 raise ValueError(f"type « {typ} » inconnu (darts, astreinte ou autre)")
             if not nom:
                 raise ValueError("le nom manque")
@@ -221,8 +221,10 @@ def main():
     teams = [{k: t[k] for k in ("id", "nom_ffvb", "court", "categorie")} | {"comps": [f"{t['id']}-{c['id']}" for c in t["competitions"]]}
              for t in cfg["equipes"]]
     perso, perso_errors = read_perso()
+    clem, clem_errors = read_perso(("clemence",), typed=False)
     content_changed = (comps != old.get("comps") or teams != old.get("teams")
-                       or perso != old.get("perso") or perso_errors != old.get("perso_errors"))
+                       or perso != old.get("perso") or perso_errors != old.get("perso_errors")
+                       or clem != old.get("clemence") or clem_errors != old.get("clemence_errors"))
     data = {
         "checked": now,
         "updated": now if content_changed else old.get("updated", now),
@@ -232,10 +234,12 @@ def main():
         "repo": cfg.get("github", ""),
         "perso": perso,
         "perso_errors": perso_errors,
+        "clemence": clem,
+        "clemence_errors": clem_errors,
     }
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(comps)} compétitions, {len(errors)} erreur(s), changement : {content_changed}")
-    for e in errors + perso_errors:
+    for e in errors + perso_errors + clem_errors:
         print("  !", e)
     # Échec seulement si rien n'a pu être lu et qu'aucune donnée précédente n'existe.
     return 1 if errors and len(errors) == len(comps) and not old_groups else 0
