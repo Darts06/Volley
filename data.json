@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-12T11:21+01:00",
- "updated": "2026-12-11T18:14+01:00",
+ "checked": "2026-12-12T13:07+01:00",
+ "updated": "2026-12-12T13:07+01:00",
  "errors": [],
  "teams": [
   {
@@ -43,14 +43,14 @@
      "st": [
       [
        "VIRTUS LE CANNET",
-       6,
-       2,
-       2,
+       9,
+       3,
+       3,
        0,
-       6,
+       9,
        0,
-       150,
-       88
+       225,
+       131
       ],
       [
        "FREJUS VAR VOLLEY",
@@ -88,13 +88,13 @@
       [
        "RACING CLUB DE CANNES",
        1,
-       2,
+       3,
        0,
+       3,
        2,
-       2,
-       6,
-       165,
-       180
+       9,
+       208,
+       255
       ],
       [
        "VOLLEY CLUB HYERES/PIERREFEU LA LONDE",
@@ -212,10 +212,10 @@
        "h": "11:00",
        "dom": "RACING CLUB DE CANNES",
        "ext": "VIRTUS LE CANNET",
-       "sd": "",
-       "se": "",
-       "sets": "",
-       "salle": "GYMNASE CARNOT"
+       "sd": "0",
+       "se": "3",
+       "sets": "15:25, 7:25, 21:25",
+       "salle": ""
       },
       {
        "j": "04",
