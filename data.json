@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-12T22:30+01:00",
- "updated": "2026-12-12T22:30+01:00",
+ "checked": "2026-12-12T22:37+01:00",
+ "updated": "2026-12-12T22:37+01:00",
  "errors": [],
  "teams": [
   {
@@ -1940,6 +1940,59 @@
   }
  ],
  "perso_errors": [],
- "clemence": [],
+ "clemence": [
+  {
+   "file": "2026-12-14-liste-4-iq3g.json",
+   "dir": "clemence",
+   "lot": 4,
+   "type": "",
+   "nom": "Stage",
+   "lieu": "Ch Cannes",
+   "debut": "2026-12-14",
+   "fin": "2026-12-14",
+   "heure_debut": "07:00",
+   "heure_fin": "19:00",
+   "infos": ""
+  },
+  {
+   "file": "2026-12-14-liste-4-iq3g.json",
+   "dir": "clemence",
+   "lot": 4,
+   "type": "",
+   "nom": "Stage",
+   "lieu": "Ch Cannes",
+   "debut": "2026-12-16",
+   "fin": "2026-12-16",
+   "heure_debut": "07:00",
+   "heure_fin": "19:00",
+   "infos": ""
+  },
+  {
+   "file": "2026-12-14-liste-4-iq3g.json",
+   "dir": "clemence",
+   "lot": 4,
+   "type": "",
+   "nom": "Stage",
+   "lieu": "Ch Cannes",
+   "debut": "2026-12-19",
+   "fin": "2026-12-19",
+   "heure_debut": "07:00",
+   "heure_fin": "19:00",
+   "infos": ""
+  },
+  {
+   "file": "2026-12-14-liste-4-iq3g.json",
+   "dir": "clemence",
+   "lot": 4,
+   "type": "",
+   "nom": "Disney",
+   "lieu": "",
+   "debut": "2027-02-23",
+   "fin": "2027-02-25",
+   "heure_debut": "",
+   "heure_fin": "",
+   "infos": "Trajet en train"
+  }
+ ],
  "clemence_errors": []
 }
