@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-15T14:36+01:00",
- "updated": "2026-12-15T14:36+01:00",
+ "checked": "2026-12-15T16:01+01:00",
+ "updated": "2026-12-15T16:01+01:00",
  "errors": [],
  "teams": [
   {
@@ -1935,6 +1935,19 @@
    "debut": "2027-02-27",
    "fin": "2027-02-28",
    "heure_debut": "09:00",
+   "heure_fin": "18:00",
+   "infos": ""
+  },
+  {
+   "file": "2027-04-10-darts-open-de-la-seyne-sur-mer.json",
+   "dir": "steph",
+   "lot": 1,
+   "type": "darts",
+   "nom": "Open de La Seyne sur Mer",
+   "lieu": "La Seyne sur Mer",
+   "debut": "2027-04-10",
+   "fin": "2027-04-11",
+   "heure_debut": "08:30",
    "heure_fin": "18:00",
    "infos": ""
   }
