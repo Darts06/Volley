@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-15T16:01+01:00",
- "updated": "2026-12-15T16:01+01:00",
+ "checked": "2026-12-15T16:02+01:00",
+ "updated": "2026-12-15T16:02+01:00",
  "errors": [],
  "teams": [
   {
@@ -1948,6 +1948,19 @@
    "debut": "2027-04-10",
    "fin": "2027-04-11",
    "heure_debut": "08:30",
+   "heure_fin": "18:00",
+   "infos": ""
+  },
+  {
+   "file": "2027-04-24-darts-open-de-fuveau.json",
+   "dir": "steph",
+   "lot": 1,
+   "type": "darts",
+   "nom": "Open de Fuveau",
+   "lieu": "Fuveau",
+   "debut": "2027-04-24",
+   "fin": "2027-04-25",
+   "heure_debut": "09:00",
    "heure_fin": "18:00",
    "infos": ""
   }
