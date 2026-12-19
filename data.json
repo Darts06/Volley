@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-19T20:34+01:00",
- "updated": "2026-12-19T19:37+01:00",
+ "checked": "2026-12-19T21:07+01:00",
+ "updated": "2026-12-19T21:07+01:00",
  "errors": [],
  "teams": [
   {
@@ -2003,6 +2003,19 @@
    "debut": "2026-12-19",
    "fin": "2026-12-19",
    "heure_debut": "07:00",
+   "heure_fin": "19:00",
+   "infos": ""
+  },
+  {
+   "file": "2027-01-12-stage-aprem-yj3b.json",
+   "dir": "clemence",
+   "lot": 1,
+   "type": "",
+   "nom": "Stage aprèm",
+   "lieu": "",
+   "debut": "2027-01-12",
+   "fin": "2027-01-12",
+   "heure_debut": "12:00",
    "heure_fin": "19:00",
    "infos": ""
   },
