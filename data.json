@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-19T18:29+01:00",
- "updated": "2026-12-17T23:34+01:00",
+ "checked": "2026-12-19T19:37+01:00",
+ "updated": "2026-12-19T19:37+01:00",
  "errors": [],
  "teams": [
   {
@@ -309,14 +309,14 @@
      "st": [
       [
        "MANDELIEU LA NAPOULE V.B.",
-       12,
-       4,
-       4,
+       15,
+       5,
+       5,
        0,
-       12,
-       0,
-       300,
-       100
+       15,
+       1,
+       398,
+       172
       ],
       [
        "VIRTUS LE CANNET 1",
@@ -332,13 +332,13 @@
       [
        "RACING CLUB DE CANNES",
        9,
+       4,
        3,
+       1,
+       10,
        3,
-       0,
-       9,
-       0,
-       225,
-       94
+       297,
+       192
       ],
       [
        "CLUB OMNISPORTS DE VALBONNE",
@@ -621,10 +621,10 @@
        "h": "17:00",
        "dom": "MANDELIEU LA NAPOULE V.B.",
        "ext": "RACING CLUB DE CANNES",
-       "sd": "",
-       "se": "",
-       "sets": "",
-       "salle": "MIMOSAS"
+       "sd": "3",
+       "se": "1",
+       "sets": "25:11, 25:19, 23:25, 25:17",
+       "salle": ""
       },
       {
        "j": "06",
