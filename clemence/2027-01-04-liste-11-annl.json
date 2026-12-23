@@ -1,0 +1,79 @@
+[
+  {
+    "nom": "Stage",
+    "debut": "2027-01-04",
+    "fin": "2027-01-04",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-06",
+    "fin": "2027-01-06",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-07",
+    "fin": "2027-01-07",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-11",
+    "fin": "2027-01-11",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-15",
+    "fin": "2027-01-15",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-18",
+    "fin": "2027-01-18",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-19",
+    "fin": "2027-01-19",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-22",
+    "fin": "2027-01-22",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-25",
+    "fin": "2027-01-25",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-27",
+    "fin": "2027-01-27",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  },
+  {
+    "nom": "Stage",
+    "debut": "2027-01-28",
+    "fin": "2027-01-28",
+    "heure_debut": "07:00",
+    "heure_fin": "19:00"
+  }
+]
