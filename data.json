@@ -1,7 +1,14 @@
 {
- "checked": "2026-12-24T09:04+01:00",
+ "checked": "2026-12-24T13:58+01:00",
  "updated": "2026-12-23T16:12+01:00",
- "errors": [],
+ "errors": [
+  "RC Cannes · Régionale : https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LICA&poule=MFA&calend=COMPLET : HTTP Error 503: Service Temporarily Unavailable",
+  "RC Cannes · Départementale : https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=MFA&calend=COMPLET : HTTP Error 503: Service Temporarily Unavailable",
+  "RC Cannes · Challenge de France : aucun tour n'a pu être lu",
+  "RC Cannes · Coupe de France : aucun tour n'a pu être lu",
+  "RC Cannes · Qualif. régionale : https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=Q5F&calend=COMPLET : HTTP Error 503: Service Temporarily Unavailable",
+  "ASLM 1 · Élite/Accession : https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTCA06&poule=APA&calend=COMPLET : HTTP Error 503: Service Temporarily Unavailable"
+ ],
  "teams": [
   {
    "id": "rcc",
